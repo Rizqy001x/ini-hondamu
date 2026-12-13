@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramalan Motor & Warna Honda (45 Tipe/Varian) | Trio Motor Tamiang Layang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        honda: {
+                            red: '#CC0000',
+                            crimson: '#E11D2A',
+                            darkred: '#9E0000',
+                            charcoal: '#111827',
+                            slate: '#1F2937',
+                            silver: '#E5E7EB',
+                            light: '#F8F9FA'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 5s linear infinite',
+                        'radar': 'radar 2s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        radar: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styling dasar & animasi keyframe panggung kartun SVG */
+        body {
+            background-color: #F3F4F6;
+            color: #111827;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-carbon-pattern {
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .color-swatch-metallic {
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.32) 100%);
+        }
+
+        .color-swatch-matte {
+            background-image: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.28) 100%);
+        }
+
+        .tone-overlay {
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 55%, rgba(0,0,0,0.22) 100%);
+        }
+
+        .honda-card-shadow {
+            box-shadow: 0 14px 34px -4px rgba(17, 24, 39, 0.13), 0 4px 12px -2px rgba(204, 0, 0, 0.08);
+        }
+
+        @keyframes wheelSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .anim-wheel {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: wheelSpin 0.45s linear infinite;
+        }
+        .anim-wheel-fast {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: wheelSpin 0.2s linear infinite;
+        }
+
+        @keyframes roadScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-80px); }
+        }
+        .anim-road {
+            animation: roadScroll 0.55s linear infinite;
+        }
+
+        @keyframes bgScrollSlow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-200px); }
+        }
+        .anim-bg-scroll {
+            animation: bgScrollSlow 4.5s linear infinite;
+        }
+
+        @keyframes scooterBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2.5px) rotate(-0.8deg); }
+        }
+        .anim-scooter-smooth {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: scooterBounce 0.5s ease-in-out infinite;
+        }
+
+        @keyframes scooterBumpy {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(-4deg); }
+            50% { transform: translateY(1px) rotate(2deg); }
+            75% { transform: translateY(-4px) rotate(-3deg); }
+        }
+        .anim-scooter-bumpy {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: scooterBumpy 0.42s ease-in-out infinite;
+        }
+
+        @keyframes dustPuff {
+            0% { opacity: 0.9; transform: translate(0, 0) scale(0.5); }
+            100% { opacity: 0; transform: translate(-28px, -12px) scale(1.6); }
+        }
+        .anim-dust-1 { animation: dustPuff 0.7s ease-out infinite; }
+        .anim-dust-2 { animation: dustPuff 0.7s ease-out 0.35s infinite; }
+
+        @keyframes windStreak {
+            0% { transform: translateX(40px); opacity: 0; }
+            30% { opacity: 0.9; }
+            100% { transform: translateX(-140px); opacity: 0; }
+        }
+        .anim-wind-1 { animation: windStreak 0.55s linear infinite; }
+        .anim-wind-2 { animation: windStreak 0.55s linear 0.25s infinite; }
+
+        @keyframes sparklePop {
+            0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+        }
+        .anim-sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparklePop 1.4s ease-in-out infinite;
+        }
+        .anim-sparkle-delay {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparklePop 1.4s ease-in-out 0.7s infinite;
+        }
+
+        @keyframes needleSweep {
+            0%, 100% { transform: rotate(-45deg); }
+            50% { transform: rotate(55deg); }
+        }
+        .anim-needle {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: needleSweep 1.2s ease-in-out infinite;
+        }
+
+        @keyframes rainFall {
+            0% { transform: translate(0, -15px); opacity: 0; }
+            30% { opacity: 0.85; }
+            100% { transform: translate(-12px, 55px); opacity: 0; }
+        }
+        .anim-rain-1 { animation: rainFall 0.65s linear infinite; }
+        .anim-rain-2 { animation: rainFall 0.65s linear 0.22s infinite; }
+        .anim-rain-3 { animation: rainFall 0.65s linear 0.44s infinite; }
+
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.45; }
+            50% { transform: scale(1.08); opacity: 0.85; }
+        }
+        .anim-aura {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: auraPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes scanLine {
+            0%, 100% { top: 8%; opacity: 0.4; }
+            50% { top: 90%; opacity: 1; }
+        }
+        .scanner-bar {
+            animation: scanLine 1.5s ease-in-out infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110px) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            animation: confettiFall 2.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-carbon-pattern min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+    <!-- Main App Container (Mobile-First & Iframe-Friendly) -->
+    <main id="app-container" class="w-full max-w-md bg-white rounded-3xl honda-card-shadow overflow-hidden border border-gray-200/90 relative">
+
+        <!-- Top Brand Header Bar -->
+        <header class="bg-honda-charcoal text-white px-5 py-3 flex items-center justify-between border-b-4 border-honda-red">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-honda-red flex items-center justify-center shadow-inner">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-[11px] font-bold tracking-wider uppercase text-red-400 leading-none">Honda Trio Motor</div>
+                    <div class="text-xs font-semibold text-gray-200 tracking-tight mt-0.5">Tamiang Layang</div>
+                </div>
+            </div>
+            <button type="button" onclick="openCatalogModal()" class="text-[11px] font-bold bg-white/10 hover:bg-honda-red text-gray-100 hover:text-white px-2.5 py-1 rounded-full border border-white/15 transition-colors cursor-pointer">
+                45 Tipe
+            </button>
+        </header>
+
+        <!-- Toast Notification -->
+        <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+            <div class="bg-honda-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-gray-700">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span id="toast-message">Berhasil disalin!</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 1: LANDING / START SCREEN           -->
+        <!-- ========================================== -->
+        <section id="screen-start" class="p-5 sm:p-6 text-center animate-fade-in-up">
+            <!-- Animated Cartoon Hero Illustration (100% Gender-Neutral) -->
+            <div class="w-full h-36 bg-gradient-to-b from-sky-100 via-red-50/40 to-gray-100 rounded-2xl mb-4 relative overflow-hidden border border-gray-200/80 flex items-end justify-center">
+                <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                    <circle cx="305" cy="34" r="18" fill="#FDE047" opacity="0.85"/>
+                    <g class="anim-bg-scroll" opacity="0.75">
+                        <path d="M50 32 Q60 20 75 28 Q88 22 95 34 Z" fill="#FFFFFF"/>
+                        <path d="M210 26 Q222 14 236 22 Q248 18 255 28 Z" fill="#FFFFFF"/>
+                        <path d="M390 32 Q400 20 415 28 Q428 22 435 34 Z" fill="#FFFFFF"/>
+                    </g>
+                    <path d="M0 105 Q60 65 130 105 T260 105 T360 105 L360 120 L0 120 Z" fill="#CBD5E1" opacity="0.5"/>
+                    <rect x="0" y="108" width="360" height="32" fill="#374151"/>
+                    <g class="anim-road">
+                        <rect x="0" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                        <rect x="80" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                        <rect x="160" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                        <rect x="240" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                        <rect x="320" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                        <rect x="400" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    </g>
+                    <g class="anim-scooter-smooth" transform="translate(125, 36)">
+                        <line x1="-25" y1="25" x2="-5" y2="25" stroke="#CC0000" stroke-width="2.5" stroke-linecap="round" class="anim-wind-1"/>
+                        <line x1="-35" y1="42" x2="-12" y2="42" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" class="anim-wind-2"/>
+                        <!-- Unisex Casual Outerwear -->
+                        <path d="M35 27 C30 27 27 36 29 47 L49 47 L47 29 Z" fill="#334155"/>
+                        <path d="M33 27 Q38 31 44 27" stroke="#94A3B8" stroke-width="2" fill="none"/>
+                        <!-- Unisex Helmet & Visor -->
+                        <circle cx="42" cy="16" r="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+                        <path d="M33 12 Q42 8 51 12" stroke="#CC0000" stroke-width="2.2" fill="none"/>
+                        <path d="M43 11 Q53 11 53 18 L43 18 Z" fill="#38BDF8"/>
+                        <!-- Scooter Body -->
+                        <path d="M18 54 Q22 38 40 38 L56 38 L66 24 L74 26 L68 54 Z" fill="#CC0000"/>
+                        <path d="M22 46 L58 46 L54 54 L20 54 Z" fill="#FFFFFF"/>
+                        <polygon points="73,30 115,20 115,44" fill="#FEF08A" opacity="0.45"/>
+                        <g class="anim-wheel">
+                            <circle cx="24" cy="64" r="11" fill="#111827"/>
+                            <circle cx="24" cy="64" r="5" fill="#D1D5DB"/>
+                            <line x1="24" y1="53" x2="24" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                        </g>
+                        <g class="anim-wheel">
+                            <circle cx="68" cy="64" r="11" fill="#111827"/>
+                            <circle cx="68" cy="64" r="5" fill="#D1D5DB"/>
+                            <line x1="68" y1="53" x2="68" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                </svg>
+                <span class="absolute top-2.5 left-2.5 bg-white/90 text-honda-charcoal text-[10px] font-bold px-2.5 py-1 rounded-full border border-gray-200/70">
+                    45 Tipe & Varian Katalog
+                </span>
+            </div>
+
+            <div class="inline-block bg-red-50 text-honda-red text-xs font-bold px-3 py-1 rounded-full mb-2 border border-red-100">
+                Ramalan Motor & Warna Honda
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-[25px] font-extrabold text-honda-charcoal leading-tight mb-2">
+                Motor & Warna Honda Apa yang Paling <span class="text-honda-red">Jodoh</span> Sama Kamu?
+            </h1>
+
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                Jawab 6 skenario berkendara dengan animasi interaktif untuk mencocokkan gaya hidupmu ke <strong class="text-honda-charcoal">45 tipe/varian resmi</strong> (termasuk kombinasi 2 warna & 3 warna).
+            </p>
+
+            <!-- Summary Badges -->
+            <div class="grid grid-cols-3 gap-2 mb-5 text-left">
+                <div class="bg-gray-50 p-2.5 rounded-2xl border border-gray-100">
+                    <div class="text-honda-red font-extrabold text-xs mb-0.5">45 Varian</div>
+                    <div class="text-[11px] text-gray-500 leading-tight">Cakupan katalog penuh</div>
+                </div>
+                <div class="bg-gray-50 p-2.5 rounded-2xl border border-gray-100">
+                    <div class="text-honda-charcoal font-extrabold text-xs mb-0.5">2 & 3 Warna</div>
+                    <div class="text-[11px] text-gray-500 leading-tight">Dual-tone & multi-tone</div>
+                </div>
+                <div class="bg-gray-50 p-2.5 rounded-2xl border border-gray-100">
+                    <div class="text-honda-red font-extrabold text-xs mb-0.5">Kartu JPG</div>
+                    <div class="text-[11px] text-gray-500 leading-tight">Siap unduh 1080×1440</div>
+                </div>
+            </div>
+
+            <button type="button" onclick="startQuiz()" class="w-full py-3.5 px-6 bg-honda-red hover:bg-honda-darkred active:scale-[0.98] text-white font-display font-bold text-base rounded-2xl shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>Mulai Ramalan Kuis</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </button>
+
+            <button type="button" onclick="openCatalogModal()" class="w-full mt-2.5 py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-honda-charcoal font-semibold text-xs rounded-xl transition-colors cursor-pointer">
+                Lihat & Uji Semua 45 Tipe / Varian Katalog
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: INTERACTIVE ANIMATED QUIZ SCREEN -->
+        <!-- ========================================== -->
+        <section id="screen-quiz" class="hidden p-4 sm:p-5">
+            <!-- Progress Header -->
+            <div class="mb-3">
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <button id="btn-prev" type="button" onclick="prevQuestion()" class="text-gray-400 hover:text-honda-charcoal flex items-center gap-1 transition-colors py-1 pr-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Kembali</span>
+                    </button>
+                    <span class="text-honda-red bg-red-50 px-2.5 py-0.5 rounded-full border border-red-100">
+                        Pertanyaan <span id="q-current">1</span> / 6
+                    </span>
+                </div>
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-honda-red to-honda-crimson rounded-full transition-all duration-300 ease-out" style="width: 16.66%"></div>
+                </div>
+            </div>
+
+            <!-- LIVE INTERACTIVE CARTOON STAGE -->
+            <div class="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden border border-gray-200/90 shadow-inner mb-3.5 bg-slate-900">
+                <div id="cartoon-stage" class="w-full h-full transition-all duration-300"></div>
+                <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+                    <span id="stage-badge" class="bg-honda-charcoal/85 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/15 truncate max-w-[92%]">
+                        Sentuh atau pilih opsi untuk melihat reaksi animasi
+                    </span>
+                </div>
+            </div>
+
+            <!-- Question & Options Wrapper -->
+            <div id="question-wrapper" class="animate-fade-in-up">
+                <span id="q-category" class="inline-block text-[10px] font-bold uppercase tracking-wider text-honda-red mb-0.5">
+                    1. Rute & Medan Harian
+                </span>
+                <h2 id="q-title" class="font-display text-base sm:text-lg font-extrabold text-honda-charcoal leading-snug mb-3">
+                    Memuat pertanyaan...
+                </h2>
+
+                <div id="options-container" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: CARTOON SCANNING / ASSEMBLY      -->
+        <!-- ========================================== -->
+        <section id="screen-loading" class="hidden p-7 text-center">
+            <div class="relative w-44 h-44 mx-auto mb-5 rounded-3xl bg-honda-charcoal border-2 border-gray-800 shadow-inner overflow-hidden flex items-center justify-center">
+                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#CC0000 1px, transparent 1px), linear-gradient(90deg, #CC0000 1px, transparent 1px); background-size: 16px 16px;"></div>
+                <div class="absolute inset-3 rounded-full border border-dashed border-honda-red/50 animate-spin-slow"></div>
+                <div class="absolute inset-0 rounded-full overflow-hidden animate-radar">
+                    <div class="w-1/2 h-1/2 bg-gradient-to-tl from-honda-red/35 to-transparent origin-bottom-right"></div>
+                </div>
+
+                <svg class="w-28 h-28 relative z-10 animate-float" viewBox="0 0 120 100" fill="none">
+                    <circle cx="60" cy="52" r="36" fill="#CC0000" opacity="0.2" class="anim-aura"/>
+                    <path d="M26 64 Q32 42 54 42 L74 42 L86 24 L96 28 L88 64 Z" fill="#CC0000" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M32 54 L76 54 L72 64 L28 64 Z" fill="#FFFFFF"/>
+                    <path d="M84 24 L92 16 L96 26 Z" fill="#38BDF8"/>
+                    <g class="anim-wheel-fast">
+                        <circle cx="34" cy="74" r="14" fill="#111827" stroke="#E5E7EB" stroke-width="2.5"/>
+                        <circle cx="34" cy="74" r="6" fill="#CC0000"/>
+                        <line x1="34" y1="60" x2="34" y2="88" stroke="#9CA3AF" stroke-width="1.5"/>
+                    </g>
+                    <g class="anim-wheel-fast">
+                        <circle cx="88" cy="74" r="14" fill="#111827" stroke="#E5E7EB" stroke-width="2.5"/>
+                        <circle cx="88" cy="74" r="6" fill="#CC0000"/>
+                        <line x1="88" y1="60" x2="88" y2="88" stroke="#9CA3AF" stroke-width="1.5"/>
+                    </g>
+                </svg>
+
+                <div class="scanner-bar absolute left-0 right-0 h-0.5 bg-honda-red shadow-[0_0_12px_#CC0000] z-20"></div>
+            </div>
+
+            <h3 class="font-display text-lg font-extrabold text-honda-charcoal mb-1">
+                Mencocokkan 45 Tipe & Warna Honda...
+            </h3>
+            <p id="loading-status" class="text-xs font-medium text-gray-500 h-4">
+                Menganalisis rute, gaya berkendara & aura warna...
+            </p>
+
+            <div class="flex justify-center gap-1.5 mt-4">
+                <span class="w-2 h-2 rounded-full bg-honda-red animate-bounce" style="animation-delay: 0ms"></span>
+                <span class="w-2 h-2 rounded-full bg-honda-red animate-bounce" style="animation-delay: 150ms"></span>
+                <span class="w-2 h-2 rounded-full bg-honda-red animate-bounce" style="animation-delay: 300ms"></span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: RESULT / RIDING PERSONA CARD     -->
+        <!-- ========================================== -->
+        <section id="screen-result" class="hidden animate-fade-in-up relative overflow-hidden">
+            <div id="confetti-container" class="absolute inset-x-0 top-0 h-32 pointer-events-none z-20 overflow-hidden"></div>
+
+            <!-- Top Persona Banner -->
+            <div class="bg-gradient-to-br from-honda-charcoal via-neutral-800 to-black text-white p-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-honda-red/25 blur-2xl"></div>
+
+                <div class="flex items-center justify-between gap-2 mb-2.5 relative z-10">
+                    <span class="text-[10px] font-bold uppercase tracking-widest bg-honda-red text-white px-2.5 py-1 rounded-full">
+                        Riding Persona Kamu
+                    </span>
+                    <span id="res-match" class="text-xs font-extrabold text-emerald-400 bg-emerald-950/90 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                        98% Match
+                    </span>
+                </div>
+
+                <h2 id="res-persona" class="font-display text-2xl font-extrabold tracking-tight text-white mb-1 relative z-10">
+                    The Fearless Trailblazer
+                </h2>
+                <p id="res-tagline" class="text-xs text-gray-300 relative z-10">
+                    Siap melibas rute menantang penuh percaya diri.
+                </p>
+            </div>
+
+            <!-- Main Recommendation Card Body -->
+            <div class="p-5 space-y-3.5">
+
+                <!-- Recommended Motorcycle Box -->
+                <div class="bg-gray-50 rounded-2xl p-4 border border-gray-200/80 relative">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-honda-red">
+                                    Rekomendasi Tipe & Varian
+                                </span>
+                                <span id="res-catalog-no" class="text-[10px] font-bold bg-white text-gray-600 px-2 py-0.5 rounded-md border border-gray-200">
+                                    #1 / 45
+                                </span>
+                            </div>
+                            <h3 id="res-motor-name" class="font-display text-xl font-extrabold text-honda-charcoal">
+                                CRF150L A
+                            </h3>
+                            <span id="res-motor-category" class="inline-block text-[11px] font-medium text-gray-500 mt-0.5">
+                                On-Off Road 150cc • PGM-FI
+                            </span>
+                        </div>
+                        <div id="res-motor-icon" class="w-12 h-12 p-2.5 rounded-2xl bg-white border border-gray-200 shadow-2xs flex items-center justify-center shrink-0 text-honda-red"></div>
+                    </div>
+
+                    <div id="res-specs" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-200/70"></div>
+                </div>
+
+                <!-- Recommended Color Swatch Box (1 Warna, 2 Warna Dual-Tone, 3 Warna Multi-Tone) -->
+                <div class="bg-white rounded-2xl p-4 border-2 border-gray-100 shadow-2xs">
+                    <div class="flex items-start gap-3.5">
+                        <div class="relative shrink-0 mt-0.5">
+                            <div id="res-color-swatch" class="w-14 h-14 rounded-full shadow-inner border-2 border-white ring-2 ring-gray-200 overflow-hidden flex">
+                                <div id="res-color-seg-0" class="w-full h-full"></div>
+                                <div id="res-color-seg-1" class="hidden h-full"></div>
+                                <div id="res-color-seg-2" class="hidden h-full"></div>
+                            </div>
+                            <span id="res-color-badge" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-honda-charcoal text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-2xs">
+                                1 WARNA
+                            </span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 block">
+                                    Warna Jodoh Kamu
+                                </span>
+                                <button id="btn-cycle-color" type="button" onclick="cycleMotorColor()" class="hidden text-[11px] font-bold text-honda-red hover:text-honda-darkred bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-lg transition-colors cursor-pointer shrink-0">
+                                    Ganti Warna ↻
+                                </button>
+                            </div>
+                            <h4 id="res-color-name" class="font-display text-base font-extrabold text-honda-charcoal leading-tight mt-0.5">
+                                PUTIH HITAM
+                            </h4>
+                            <p id="res-color-meaning" class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                Kombinasi dua warna kontras yang tampil tegas dan berkarakter.
+                            </p>
+                            <div id="res-color-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personality Match Reason -->
+                <div class="bg-red-50/70 rounded-2xl p-3.5 border border-red-100">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-6 h-6 rounded-full bg-honda-red text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                            i
+                        </div>
+                        <div>
+                            <h5 class="text-xs font-bold text-honda-charcoal mb-0.5">Kenapa Tipe & Warna Ini Cocok?</h5>
+                            <p id="res-reason" class="text-xs text-gray-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (CTA) -->
+                <div class="pt-1 space-y-2.5">
+                    <a id="btn-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 bg-[#1EBE5D] hover:bg-[#19a851] active:scale-[0.99] text-white font-display font-bold text-sm rounded-2xl shadow-md shadow-green-600/20 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Tanya Promo & Kredit via WhatsApp</span>
+                    </a>
+
+                    <button type="button" onclick="downloadResultJPG()" class="w-full py-3 px-4 bg-honda-charcoal hover:bg-neutral-800 active:scale-[0.99] text-white font-display font-bold text-xs sm:text-sm rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Download Kartu Hasil (JPG)</span>
+                    </button>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="copyResult()" class="py-2.5 px-2 bg-gray-100 hover:bg-gray-200 active:scale-[0.98] text-honda-charcoal font-semibold text-[11px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Salin Teks</span>
+                        </button>
+                        <button type="button" onclick="openCatalogModal()" class="py-2.5 px-2 bg-gray-100 hover:bg-gray-200 active:scale-[0.98] text-honda-charcoal font-semibold text-[11px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <span>45 Varian</span>
+                        </button>
+                        <button type="button" onclick="resetQuiz()" class="py-2.5 px-2 bg-white hover:bg-red-50 active:scale-[0.98] text-honda-red border border-red-200 font-semibold text-[11px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Main Lagi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-50 border-t border-gray-100 px-5 py-2.5 text-center">
+            <p class="text-[11px] text-gray-400 font-medium">
+                Katalog Honda Trio Motor Tamiang Layang • 45 Tipe/Varian
+            </p>
+        </footer>
+
+        <!-- ========================================== -->
+        <!-- MODAL: DAFTAR & UJI SEMUA 45 TIPE/VARIAN   -->
+        <!-- ========================================== -->
+        <div id="catalog-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-3">
+            <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-200 flex flex-col max-h-[85vh]">
+                <div class="bg-honda-charcoal text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-honda-red">
+                    <div>
+                        <div class="text-xs font-extrabold font-display">Katalog Lengkap: 45 Tipe & Varian</div>
+                        <div class="text-[11px] text-gray-300">Klik varian mana saja untuk melihat kartu hasilnya</div>
+                    </div>
+                    <button type="button" onclick="closeCatalogModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-sm cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="p-3 border-b border-gray-100 bg-gray-50">
+                    <input id="catalog-search" type="text" oninput="renderCatalogList()" placeholder="Cari tipe/varian atau warna (misal: Stylo, Vario 160, Dual-Tone, e:)..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-none focus:border-honda-red">
+                </div>
+
+                <div id="catalog-list" class="p-3 overflow-y-auto space-y-2 flex-1"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT ENGINE (ALL 45 VARIANTS + SVG)  -->
+    <!-- ========================================== -->
+    <script>
+        const DEALER_WA_NUMBER = "6285245563104";
+
+        const ICON_SPORT = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+        const ICON_RETRO = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+        const ICON_LUXURY = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+        const ICON_TRAIL = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
+        const ICON_CUB = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        const ICON_EV = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/><circle cx="18" cy="18" r="3"/></svg>`;
+
+        /**
+         * Daftar Resmi 45 Tipe & Varian Motor Honda beserta Pilihan Warna
+         */
+        const CATALOG_45 = [
+            {
+                id: "var_01",
+                name: "CRF150L A",
+                category: "On-Off Road • Varian 1/45",
+                persona: "The Fearless Trailblazer",
+                tagline: "Siap melibas rute menantang dengan opsi dua warna hingga warna tunggal.",
+                matchPercent: "98% Match",
+                reason: "CRF150L A cocok untuk rute bervariasi dan kebutuhan ketangguhan dengan 5 pilihan warna resmi termasuk kombinasi dua warna PUTIH HITAM.",
+                svgIcon: ICON_TRAIL,
+                colors: ["PUTIH HITAM", "BLACK", "MERAH", "HIJAU", "PUTIH"],
+                tags: ["route:offroad", "style:adventure", "priority:tough", "cargo:solo", "weather:rain", "aura:bold"]
+            },
+            {
+                id: "var_02",
+                name: "CRF150L",
+                category: "On-Off Road • Varian 2/45",
+                persona: "The Crimson Trail Spirit",
+                tagline: "Karakter off-road bertenaga dengan warna RED yang tegas.",
+                matchPercent: "97% Match",
+                reason: "CRF150L warna RED pas untuk kamu yang mengutamakan karakter off-road langsung dengan tampilan merah khas.",
+                svgIcon: ICON_TRAIL,
+                colors: ["RED"],
+                tags: ["route:offroad", "style:adventure", "priority:tough", "cargo:solo", "weather:morning", "aura:bold"]
+            },
+            {
+                id: "var_03",
+                name: "REVO FIT",
+                category: "Bebek / Cub • Varian 3/45",
+                persona: "The Dual-Tone Daily Cub",
+                tagline: "Praktis dan hemat dengan kombinasi 2 warna BLACK BLUE atau BLACK RED.",
+                matchPercent: "97% Match",
+                reason: "REVO FIT sesuai untuk rutinitas harian yang efisien dengan sentuhan dua warna BLACK BLUE maupun BLACK RED.",
+                svgIcon: ICON_CUB,
+                colors: ["BLACK BLUE", "BLACK RED"],
+                tags: ["route:city", "style:adventure", "priority:eco", "cargo:heavy", "weather:morning", "aura:bold"]
+            },
+            {
+                id: "var_04",
+                name: "REVO X",
+                category: "Bebek / Cub • Varian 4/45",
+                persona: "The Dependable Road Cub",
+                tagline: "Fungsional untuk keseharian dalam opsi BLACK atau MERAH HITAM.",
+                matchPercent: "97% Match",
+                reason: "REVO X cocok untuk perjalanan harian yang fungsional dengan pilihan warna BLACK atau kombinasi dua warna MERAH HITAM.",
+                svgIcon: ICON_CUB,
+                colors: ["BLACK", "MERAH HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:eco", "cargo:heavy", "weather:morning", "aura:tough"]
+            },
+            {
+                id: "var_05",
+                name: "SUPRA X 125 CW",
+                category: "Bebek 125cc • Varian 5/45",
+                persona: "The Steady 125 Voyager",
+                tagline: "Stabilitas dan ketahanan harian dengan BLACK atau MERAH HITAM.",
+                matchPercent: "98% Match",
+                reason: "SUPRA X 125 CW pas untuk kamu yang mencari motor bebek 125cc yang stabil dan tahan lama dengan pilihan BLACK atau MERAH HITAM.",
+                svgIcon: ICON_CUB,
+                colors: ["BLACK", "MERAH HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:heavy", "weather:morning", "aura:tough"]
+            },
+            {
+                id: "var_06",
+                name: "NEW SUPRA GTR150 SPORTY",
+                category: "Sport Cub 150cc • Varian 6/45",
+                persona: "The Sporty Distance Cub",
+                tagline: "Lincah dan bertenaga untuk perjalanan jauh dalam warna BLACK, MERAH HITAM, atau MERAH.",
+                matchPercent: "98% Match",
+                reason: "NEW SUPRA GTR150 SPORTY cocok untuk kamu yang gemar berkendara jarak jauh dengan rasa sporty dan pilihan warna MERAH HITAM, BLACK, atau MERAH.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "MERAH HITAM", "MERAH"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:heavy", "weather:sunset", "aura:bold"]
+            },
+            {
+                id: "var_07",
+                name: "NEW SUPRA GTR150",
+                category: "Sport Cub 150cc • Varian 7/45",
+                persona: "The Matte Touring Cruiser",
+                tagline: "Tampilan elegan dan doff modern lewat HITAM SILVER, HITAM SILVER DOFF, atau MERAH DOFF.",
+                matchPercent: "97% Match",
+                reason: "NEW SUPRA GTR150 dengan pilihan warna HITAM SILVER, HITAM SILVER DOFF, dan MERAH DOFF memberi kesan matang untuk perjalanan lintas rute.",
+                svgIcon: ICON_SPORT,
+                colors: ["HITAM SILVER", "HITAM SILVER DOFF", "MERAH DOFF"],
+                tags: ["route:highway", "style:executive", "priority:turbo", "cargo:heavy", "weather:sunset", "aura:tough"]
+            },
+            {
+                id: "var_08",
+                name: "CBR 150R STD",
+                category: "Sport 150cc • Varian 8/45",
+                persona: "The Racing Spirit Rider",
+                tagline: "Gaya sport yang energik dalam pilihan MERAH atau kombinasi 2 warna MERAH PUTIH.",
+                matchPercent: "98% Match",
+                reason: "CBR 150R STD selaras dengan gaya berkendara penuh semangat, baik dalam warna MERAH maupun dual-tone MERAH PUTIH.",
+                svgIcon: ICON_SPORT,
+                colors: ["MERAH", "MERAH PUTIH"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_09",
+                name: "CB150R STREETFIRE",
+                category: "Naked Sport 150cc • Varian 9/45",
+                persona: "The Naked Streetfighter",
+                tagline: "Gesit dan berkarakter dalam RED, SILVER, HITAM, atau MERAH HITAM.",
+                matchPercent: "98% Match",
+                reason: "CB150R STREETFIRE cocok untuk gaya naked sport yang lincah dengan opsi warna solid hingga kombinasi MERAH HITAM.",
+                svgIcon: ICON_SPORT,
+                colors: ["RED", "SILVER", "HITAM", "MERAH HITAM"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_10",
+                name: "CBR 150R ABS",
+                category: "Sport ABS 150cc • Varian 10/45",
+                persona: "The Precision ABS Rider",
+                tagline: "Kendali sport yang percaya diri dalam BLACK, MERAH, atau dual-tone MERAH BIRU.",
+                matchPercent: "98% Match",
+                reason: "CBR 150R ABS pas untuk penggemar performa sport dengan pilihan BLACK, MERAH, atau kombinasi dua warna MERAH BIRU.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "MERAH", "MERAH BIRU"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:elegant"]
+            },
+            {
+                id: "var_11",
+                name: "CB150 VERZA CW",
+                category: "Sport 150cc • Varian 11/45",
+                persona: "The Tough Dual-Tone Verza",
+                tagline: "Kokoh dan siap kerja keras dengan kombinasi 2 warna MERAH HITAM.",
+                matchPercent: "97% Match",
+                reason: "CB150 VERZA CW warna MERAH HITAM sangat sesuai untuk kebutuhan berkendara yang kuat, praktis, dan berdaya tahan.",
+                svgIcon: ICON_SPORT,
+                colors: ["MERAH HITAM"],
+                tags: ["route:offroad", "style:adventure", "priority:tough", "cargo:heavy", "weather:rain", "aura:bold"]
+            },
+            {
+                id: "var_12",
+                name: "CB150 VERZA CW A",
+                category: "Sport 150cc • Varian 12/45",
+                persona: "The Steady Workhorse Rider",
+                tagline: "Tangguh dan mudah diandalkan dalam BLACK atau MERAH HITAM.",
+                matchPercent: "97% Match",
+                reason: "CB150 VERZA CW A mendukung mobilitas harian dan muatan kerja dengan pilihan BLACK maupun MERAH HITAM.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "MERAH HITAM"],
+                tags: ["route:offroad", "style:adventure", "priority:tough", "cargo:heavy", "weather:rain", "aura:tough"]
+            },
+            {
+                id: "var_13",
+                name: "GENIO CBS",
+                category: "Skutik Ringkas • Varian 13/45",
+                persona: "The Tri-Tone Casual Rider",
+                tagline: "Santai dan ekspresif dengan PUTIH MERAH BIR, HITAM, atau PUTIH HITAM.",
+                matchPercent: "97% Match",
+                reason: "GENIO CBS cocok untuk keseharian ringan dan ekspresif, termasuk opsi kombinasi 3 warna PUTIH MERAH BIR dan dual-tone PUTIH HITAM.",
+                svgIcon: ICON_RETRO,
+                colors: ["PUTIH MERAH BIR", "HITAM", "PUTIH HITAM"],
+                tags: ["route:city", "style:retro", "priority:eco", "cargo:cargo", "weather:morning", "aura:retro"]
+            },
+            {
+                id: "var_14",
+                name: "GENIO CBS ISS",
+                category: "Skutik Ringkas • Varian 14/45",
+                persona: "The Earthy ISS Commuter",
+                tagline: "Efisien di kota dengan nuansa BLACK, BROWN, atau HIJAU.",
+                matchPercent: "97% Match",
+                reason: "GENIO CBS ISS pas untuk aktivitas kota yang efisien dengan pilihan warna hangat dan segar seperti BROWN, HIJAU, serta BLACK.",
+                svgIcon: ICON_RETRO,
+                colors: ["BLACK", "BROWN", "HIJAU"],
+                tags: ["route:city", "style:retro", "priority:eco", "cargo:cargo", "weather:sunset", "aura:retro"]
+            },
+            {
+                id: "var_15",
+                name: "BEAT SPORTY CBS",
+                category: "Skutik Sporty • Varian 15/45",
+                persona: "The Nimble Dual-Tone Rider",
+                tagline: "Gesit dan irit dengan BLACK, MERAH HITAM, atau BIRU HITAM.",
+                matchPercent: "98% Match",
+                reason: "BEAT SPORTY CBS ideal untuk mobilitas cepat dan hemat harian dengan pilihan kombinasi dua warna MERAH HITAM, BIRU HITAM, atau BLACK.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "MERAH HITAM", "BIRU HITAM"],
+                tags: ["route:city", "style:sporty", "priority:eco", "cargo:solo", "weather:morning", "aura:bold"]
+            },
+            {
+                id: "var_16",
+                name: "BEAT SPORTY CBS ISS",
+                category: "Skutik Sporty • Varian 16/45",
+                persona: "The Smart Dual-Tone Mover",
+                tagline: "Lincah dan hemat dengan BLACK atau kombinasi 2 warna MERAH BIRU.",
+                matchPercent: "97% Match",
+                reason: "BEAT SPORTY CBS ISS cocok untuk harian yang praktis dengan opsi BLACK atau perpaduan dua warna MERAH BIRU.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "MERAH BIRU"],
+                tags: ["route:city", "style:sporty", "priority:eco", "cargo:cargo", "weather:morning", "aura:elegant"]
+            },
+            {
+                id: "var_17",
+                name: "BEAT SPORTY DLX SMART KEY",
+                category: "Skutik Deluxe • Varian 17/45",
+                persona: "The Minimalist Smart Rider",
+                tagline: "Praktis dengan fitur Smart Key dan tampilan BLACK yang ringkas.",
+                matchPercent: "97% Match",
+                reason: "BEAT SPORTY DLX SMART KEY pas untuk kamu yang mengutamakan kepraktisan Smart Key dan warna BLACK yang simpel.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK"],
+                tags: ["route:city", "style:executive", "priority:eco", "cargo:solo", "weather:morning", "aura:tough"]
+            },
+            {
+                id: "var_18",
+                name: "BEAT SPORTY DLX SMART KEY A",
+                category: "Skutik Deluxe • Varian 18/45",
+                persona: "The Stylish Smart Cruiser",
+                tagline: "Nyaman dan modern dengan COKELAT, BLACK, atau BLUE.",
+                matchPercent: "97% Match",
+                reason: "BEAT SPORTY DLX SMART KEY A cocok untuk aktivitas harian praktis dengan pilihan warna COKELAT, BLACK, atau BLUE.",
+                svgIcon: ICON_SPORT,
+                colors: ["COKELAT", "BLACK", "BLUE"],
+                tags: ["route:city", "style:retro", "priority:eco", "cargo:pillion", "weather:sunset", "aura:retro"]
+            },
+            {
+                id: "var_19",
+                name: "BEAT STREET A",
+                category: "Skutik Street • Varian 19/45",
+                persona: "The Urban Street Rider",
+                tagline: "Gaya jalanan santai dengan pilihan BLACK, BROWN, atau GREY.",
+                matchPercent: "98% Match",
+                reason: "BEAT STREET A sesuai untuk gaya berkendara santai di perkotaan dengan nuansa BLACK, BROWN, atau GREY.",
+                svgIcon: ICON_TRAIL,
+                colors: ["BLACK", "BROWN", "GREY"],
+                tags: ["route:city", "style:adventure", "priority:eco", "cargo:solo", "weather:sunset", "aura:tough"]
+            },
+            {
+                id: "var_20",
+                name: "SCOOPY FASHION",
+                category: "Skutik Fashion • Varian 20/45",
+                persona: "The Expressive Fashion Rider",
+                tagline: "Tampil modis dengan opsi BLACK, MINT, HITAM, CREAM, atau RED.",
+                matchPercent: "98% Match",
+                reason: "SCOOPY FASHION pas untuk kamu yang ingin menonjolkan karakter gaya dengan pilihan warna MINT, CREAM, RED, BLACK, atau HITAM.",
+                svgIcon: ICON_RETRO,
+                colors: ["BLACK", "MINT", "HITAM", "CREAM", "RED"],
+                tags: ["route:city", "style:retro", "priority:comfort", "cargo:cargo", "weather:sunset", "aura:retro"]
+            },
+            {
+                id: "var_21",
+                name: "SCOOPY PRESTIGE",
+                category: "Skutik Prestige • Varian 21/45",
+                persona: "The Prestige Style Rider",
+                tagline: "Tampil berkelas dengan pilihan warna WHITE, BLACK, atau RED.",
+                matchPercent: "97% Match",
+                reason: "SCOOPY PRESTIGE cocok untuk tampilan rapi dan berkelas dengan opsi warna WHITE, BLACK, atau RED.",
+                svgIcon: ICON_RETRO,
+                colors: ["WHITE", "BLACK", "RED"],
+                tags: ["route:city", "style:executive", "priority:comfort", "cargo:pillion", "weather:sunset", "aura:elegant"]
+            },
+            {
+                id: "var_22",
+                name: "SCOOPY STYLISH",
+                category: "Skutik Stylish • Varian 22/45",
+                persona: "The Calm Aesthetic Rider",
+                tagline: "Tenang dan berkarakter dalam warna GREEN, GREY, atau CREAM.",
+                matchPercent: "98% Match",
+                reason: "SCOOPY STYLISH pas untuk karakter yang santai dan estetik dengan pilihan warna GREEN, GREY, atau CREAM.",
+                svgIcon: ICON_RETRO,
+                colors: ["GREEN", "GREY", "CREAM"],
+                tags: ["route:city", "style:retro", "priority:comfort", "cargo:pillion", "weather:sunset", "aura:retro"]
+            },
+            {
+                id: "var_23",
+                name: "PCX160 CBS",
+                category: "Skutik 160cc • Varian 23/45",
+                persona: "The Silver Comfort Rider",
+                tagline: "Kenyamanan skutik besar dengan balutan warna SILVER.",
+                matchPercent: "97% Match",
+                reason: "PCX160 CBS warna SILVER cocok untuk kamu yang mengutamakan kenyamanan berkendara harian dan perjalanan jauh.",
+                svgIcon: ICON_LUXURY,
+                colors: ["SILVER"],
+                tags: ["route:highway", "style:executive", "priority:comfort", "cargo:pillion", "weather:sunset", "aura:elegant"]
+            },
+            {
+                id: "var_24",
+                name: "PCX160 CBS A",
+                category: "Skutik 160cc • Varian 24/45",
+                persona: "The Smooth Route Cruiser",
+                tagline: "Nyaman dan luas dengan pilihan BLACK, RED, WHITE, atau SILVER.",
+                matchPercent: "98% Match",
+                reason: "PCX160 CBS A pas untuk perjalanan nyaman bersama pasangan atau keluarga dengan pilihan BLACK, RED, WHITE, atau SILVER.",
+                svgIcon: ICON_LUXURY,
+                colors: ["BLACK", "RED", "WHITE", "SILVER"],
+                tags: ["route:highway", "style:executive", "priority:comfort", "cargo:pillion", "weather:night", "aura:elegant"]
+            },
+            {
+                id: "var_25",
+                name: "PCX160 ABS A",
+                category: "Skutik 160cc ABS • Varian 25/45",
+                persona: "The Confident ABS Cruiser",
+                tagline: "Kenyamanan premium dengan BLUE, HITAM, HIJAU, atau PUTIH.",
+                matchPercent: "98% Match",
+                reason: "PCX160 ABS A sangat sesuai untuk perjalanan jauh dan malam hari dengan pilihan warna BLUE, HITAM, HIJAU, maupun PUTIH.",
+                svgIcon: ICON_LUXURY,
+                colors: ["BLUE", "HITAM", "HIJAU", "PUTIH"],
+                tags: ["route:highway", "style:executive", "priority:comfort", "cargo:pillion", "weather:night", "aura:elegant"]
+            },
+            {
+                id: "var_26",
+                name: "PCX160 Honda RoadSync A",
+                category: "Skutik 160cc RoadSync • Varian 26/45",
+                persona: "The Connected RoadSync Rider",
+                tagline: "Modern dan terkoneksi dalam pilihan warna RED atau COKELAT.",
+                matchPercent: "99% Match",
+                reason: "PCX160 Honda RoadSync A cocok untuk gaya berkendara modern dengan fitur konektivitas dan opsi warna RED atau COKELAT.",
+                svgIcon: ICON_LUXURY,
+                colors: ["RED", "COKELAT"],
+                tags: ["route:highway", "style:executive", "priority:comfort", "cargo:pillion", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_27",
+                name: "VARIO EVO 160 CBS",
+                category: "Skutik 160cc CBS • Varian 27/45",
+                persona: "The Dual-Tone 160 Sprinter",
+                tagline: "Responsif dengan kombinasi 2 warna PUTIH MERAH atau BIRU KUNING.",
+                matchPercent: "98% Match",
+                reason: "VARIO EVO 160 CBS pas untuk tarikan bertenaga dengan kombinasi dua warna PUTIH MERAH atau BIRU KUNING.",
+                svgIcon: ICON_SPORT,
+                colors: ["PUTIH MERAH", "BIRU KUNING"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:cargo", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_28",
+                name: "VARIO EVO 160 ABS",
+                category: "Skutik 160cc ABS • Varian 28/45",
+                persona: "The Bold 160 ABS Rider",
+                tagline: "Dinamis dengan pilihan HITAM, RED, PUTIH, atau UNGU.",
+                matchPercent: "98% Match",
+                reason: "VARIO EVO 160 ABS cocok untuk performa responsif dan gaya ekspresif dengan pilihan HITAM, RED, PUTIH, atau UNGU.",
+                svgIcon: ICON_SPORT,
+                colors: ["HITAM", "RED", "PUTIH", "UNGU"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:tough"]
+            },
+            {
+                id: "var_29",
+                name: "VARIO EVO 160 CBS Nitro",
+                category: "Skutik 160cc Nitro • Varian 29/45",
+                persona: "The Nitro Dual-Tone Rider",
+                tagline: "Enerjik lewat kombinasi HITAM MERAH atau ABU ABU KUNING.",
+                matchPercent: "98% Match",
+                reason: "VARIO EVO 160 CBS Nitro pas untuk gaya berkendara dinamis dengan perpaduan dua warna HITAM MERAH atau ABU ABU KUNING.",
+                svgIcon: ICON_SPORT,
+                colors: ["HITAM MERAH", "ABU ABU KUNING"],
+                tags: ["route:highway", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_30",
+                name: "ADV160 CBS",
+                category: "Skutik Explorer 160cc • Varian 30/45",
+                persona: "The Crisp White Explorer",
+                tagline: "Siap menjelajah rute bervariasi dengan tampilan WHITE.",
+                matchPercent: "97% Match",
+                reason: "ADV160 CBS warna WHITE sesuai untuk kamu yang menyukai karakter skutik jelajah dengan tampilan bersih.",
+                svgIcon: ICON_TRAIL,
+                colors: ["WHITE"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:pillion", "weather:sunset", "aura:elegant"]
+            },
+            {
+                id: "var_31",
+                name: "ADV160 RoadSync",
+                category: "Skutik Explorer RoadSync • Varian 31/45",
+                persona: "The Connected Trail Scout",
+                tagline: "Tangguh dan terkoneksi dengan balutan warna BROWN.",
+                matchPercent: "98% Match",
+                reason: "ADV160 RoadSync warna BROWN pas untuk penjelajah modern yang mengutamakan konektivitas dan ketangguhan.",
+                svgIcon: ICON_TRAIL,
+                colors: ["BROWN"],
+                tags: ["route:gravel", "style:adventure", "priority:comfort", "cargo:pillion", "weather:rain", "aura:retro"]
+            },
+            {
+                id: "var_32",
+                name: "VARIO 125 CBS",
+                category: "Skutik 125cc CBS • Varian 32/45",
+                persona: "The Versatile 125 Rider",
+                tagline: "Praktis untuk harian dengan MERAH HITAM, BLACK, atau HIJAU HITAM.",
+                matchPercent: "97% Match",
+                reason: "VARIO 125 CBS cocok untuk rutinitas harian serbaguna dengan pilihan dual-tone MERAH HITAM, HIJAU HITAM, atau BLACK.",
+                svgIcon: ICON_SPORT,
+                colors: ["MERAH HITAM", "BLACK", "HIJAU HITAM"],
+                tags: ["route:city", "style:sporty", "priority:eco", "cargo:cargo", "weather:morning", "aura:bold"]
+            },
+            {
+                id: "var_33",
+                name: "VARIO 125 CBS ISS",
+                category: "Skutik 125cc CBS ISS • Varian 33/45",
+                persona: "The Smooth 125 Commuter",
+                tagline: "Halus dan praktis dengan pilihan warna BLACK, BLUE, atau RED.",
+                matchPercent: "97% Match",
+                reason: "VARIO 125 CBS ISS pas untuk aktivitas harian dengan pilihan warna BLACK, BLUE, maupun RED.",
+                svgIcon: ICON_SPORT,
+                colors: ["BLACK", "BLUE", "RED"],
+                tags: ["route:city", "style:executive", "priority:eco", "cargo:cargo", "weather:morning", "aura:elegant"]
+            },
+            {
+                id: "var_34",
+                name: "VARIO 125 STREET",
+                category: "Skutik 125cc Street • Varian 34/45",
+                persona: "The Street Dual-Tone Rider",
+                tagline: "Gaya jalanan dinamis dengan kombinasi 2 warna BLACK RED.",
+                matchPercent: "97% Match",
+                reason: "VARIO 125 STREET warna BLACK RED cocok untuk gaya harian yang lincah dan berkarakter.",
+                svgIcon: ICON_TRAIL,
+                colors: ["BLACK RED"],
+                tags: ["route:city", "style:sporty", "priority:eco", "cargo:solo", "weather:night", "aura:bold"]
+            },
+            {
+                id: "var_35",
+                name: "VARIO 125 STREET A",
+                category: "Skutik 125cc Street A • Varian 35/45",
+                persona: "The Expressive Street A Rider",
+                tagline: "Tampil beda lewat BLACK WHITE, BLACK RED, atau HITAM VIOLET.",
+                matchPercent: "98% Match",
+                reason: "VARIO 125 STREET A menawarkan pilihan dua warna seperti HITAM VIOLET, BLACK WHITE, dan BLACK RED untuk gaya jalananmu.",
+                svgIcon: ICON_TRAIL,
+                colors: ["BLACK WHITE", "BLACK RED", "HITAM VIOLET"],
+                tags: ["route:city", "style:sporty", "priority:turbo", "cargo:solo", "weather:night", "aura:tough"]
+            },
+            {
+                id: "var_36",
+                name: "EM1 e:",
+                category: "Motor Listrik Honda e: • Varian 36/45",
+                persona: "The Modern EV Rider",
+                tagline: "Mobilitas elektrik modern dengan WHITE, BLACK, MERAH, atau SILVER.",
+                matchPercent: "97% Match",
+                reason: "EM1 e: cocok untuk kamu yang mengincar pengalaman berkendara elektrik modern dengan opsi warna WHITE, BLACK, MERAH, atau SILVER.",
+                svgIcon: ICON_EV,
+                colors: ["WHITE", "BLACK", "MERAH", "SILVER"],
+                tags: ["route:city", "style:executive", "priority:eco", "cargo:solo", "weather:morning", "aura:elegant"]
+            },
+            {
+                id: "var_37",
+                name: "ICON e:",
+                category: "Motor Listrik Honda e: • Varian 37/45",
+                persona: "The Vibrant City EV Rider",
+                tagline: "Ringkas dan segar dengan ORANGE, TOSCA, MERAH, HITAM, atau PUTIH.",
+                matchPercent: "97% Match",
+                reason: "ICON e: pas untuk mobilitas kota yang ringkas dengan pilihan warna cerah seperti TOSCA dan ORANGE hingga MERAH, HITAM, dan PUTIH.",
+                svgIcon: ICON_EV,
+                colors: ["ORANGE", "TOSCA", "MERAH", "HITAM", "PUTIH"],
+                tags: ["route:city", "style:retro", "priority:eco", "cargo:cargo", "weather:morning", "aura:retro"]
+            },
+            {
+                id: "var_38",
+                name: "ADV160 ABS",
+                category: "Skutik Explorer 160cc ABS • Varian 38/45",
+                persona: "The Versatile ABS Explorer",
+                tagline: "Siap menjelajah dengan pilihan warna GREEN, HIJAU, atau HITAM.",
+                matchPercent: "98% Match",
+                reason: "ADV160 ABS dengan opsi GREEN, HIJAU, dan HITAM cocok untuk perjalanan eksplorasi yang mantap dan berkarakter.",
+                svgIcon: ICON_TRAIL,
+                colors: ["GREEN", "HIJAU", "HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:pillion", "weather:rain", "aura:retro"]
+            },
+            {
+                id: "var_39",
+                name: "STYLO CBS",
+                category: "Skutik Fashion 160cc CBS • Varian 39/45",
+                persona: "The Classic Stylo Rider",
+                tagline: "Tampil modis dalam pilihan warna PUTIH, CREAM, HITAM, atau ABU ABU.",
+                matchPercent: "98% Match",
+                reason: "STYLO CBS cocok untuk kamu yang menyukai tampilan modis dan elegan dengan pilihan warna PUTIH, CREAM, HITAM, atau ABU ABU.",
+                svgIcon: ICON_RETRO,
+                colors: ["PUTIH", "CREAM", "HITAM", "ABU ABU"],
+                tags: ["route:city", "style:retro", "priority:comfort", "cargo:pillion", "weather:sunset", "aura:elegant"]
+            },
+            {
+                id: "var_40",
+                name: "STYLO ABS",
+                category: "Skutik Fashion 160cc ABS • Varian 40/45",
+                persona: "The Signature Stylo Rider",
+                tagline: "Ekspresif dengan COKELAT, BIRU, HIJAU, BURGUNDY, atau UNGU.",
+                matchPercent: "99% Match",
+                reason: "STYLO ABS pas untuk kamu yang menginginkan gaya berkendara berkarakter kuat dengan 5 pilihan warna khas seperti BURGUNDY, COKELAT, BIRU, HIJAU, dan UNGU.",
+                svgIcon: ICON_RETRO,
+                colors: ["COKELAT", "BIRU", "HIJAU", "BURGUNDY", "UNGU"],
+                tags: ["route:highway", "style:retro", "priority:turbo", "cargo:pillion", "weather:sunset", "aura:retro"]
+            },
+            {
+                id: "var_41",
+                name: "ADV 160 CBS",
+                category: "Skutik Explorer 160cc • Varian 41/45",
+                persona: "The Bold Explorer CBS",
+                tagline: "Siap menghadapi berbagai rute dalam warna MERAH atau HITAM.",
+                matchPercent: "97% Match",
+                reason: "ADV 160 CBS dengan warna MERAH atau HITAM sesuai untuk perjalanan harian dan rute yang lebih bervariasi.",
+                svgIcon: ICON_TRAIL,
+                colors: ["MERAH", "HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:solo", "weather:rain", "aura:bold"]
+            },
+            {
+                id: "var_42",
+                name: "ADV 160 ABS",
+                category: "Skutik Explorer 160cc • Varian 42/45",
+                persona: "The Steady ABS Explorer",
+                tagline: "Tangguh untuk berbagai kondisi dalam opsi HIJAU atau HITAM.",
+                matchPercent: "98% Match",
+                reason: "ADV 160 ABS dengan pilihan HIJAU atau HITAM cocok untuk kamu yang mengutamakan kestabilan di beragam medan.",
+                svgIcon: ICON_TRAIL,
+                colors: ["HIJAU", "HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:pillion", "weather:rain", "aura:tough"]
+            },
+            {
+                id: "var_43",
+                name: "CB150X SE",
+                category: "Adventure Touring 150cc • Varian 43/45",
+                persona: "The Special Edition Tourer",
+                tagline: "Siap jelajah jarak jauh dengan SILVER, HIJAU, MERAH, atau HITAM.",
+                matchPercent: "98% Match",
+                reason: "CB150X SE cocok untuk perjalanan touring dan rute panjang dengan pilihan warna SILVER, HIJAU, MERAH, atau HITAM.",
+                svgIcon: ICON_TRAIL,
+                colors: ["SILVER", "HIJAU", "MERAH", "HITAM"],
+                tags: ["route:gravel", "style:adventure", "priority:tough", "cargo:heavy", "weather:rain", "aura:elegant"]
+            },
+            {
+                id: "var_44",
+                name: "CUV e:",
+                category: "Motor Listrik Honda e: • Varian 44/45",
+                persona: "The Sleek Electric Rider",
+                tagline: "Tampilan elektrik modern dalam pilihan warna PUTIH, SILVER, atau HITAM.",
+                matchPercent: "97% Match",
+                reason: "CUV e: pas untuk gaya berkendara elektrik modern yang bersih dan praktis dengan opsi PUTIH, SILVER, atau HITAM.",
+                svgIcon: ICON_EV,
+                colors: ["PUTIH", "SILVER", "HITAM"],
+                tags: ["route:city", "style:executive", "priority:comfort", "cargo:pillion", "weather:morning", "aura:elegant"]
+            },
+            {
+                id: "var_45",
+                name: "BEAT SPORTY CBS ISS",
+                category: "Skutik Sporty (Varian #45) • Varian 45/45",
+                persona: "The Red-Blue Dual-Tone Rider",
+                tagline: "Lincah dan hemat dengan kombinasi 2 warna MERAH BIRU.",
+                matchPercent: "97% Match",
+                reason: "Varian BEAT SPORTY CBS ISS (MERAH BIRU) cocok untuk mobilitas harian yang gesit dengan perpaduan dua warna yang kontras.",
+                svgIcon: ICON_SPORT,
+                colors: ["MERAH BIRU"],
+                tags: ["route:city", "style:sporty", "priority:eco", "cargo:solo", "weather:morning", "aura:bold"]
+            }
+        ];
+
+        /**
+         * 6 Pertanyaan Kuis dengan Panggung Animasi Kartun Interaktif (100% Gender-Neutral)
+         */
+        const QUESTIONS = [
+            {
+                id: 1,
+                sceneType: "route",
+                category: "1. Rute & Medan Harian",
+                title: "Medan jalan seperti apa yang paling sering kamu lewati?",
+                options: [
+                    {
+                        icon: "🏙️",
+                        text: "Aspal mulus dalam kota & gang perumahan",
+                        sub: "Lincah membelah jalanan kota Tamiang Layang",
+                        variant: "city",
+                        tag: "route:city",
+                        badge: "Mode Kota: Aspal mulus & gedung perkotaan"
+                    },
+                    {
+                        icon: "🛣️",
+                        text: "Jalan raya lintas kecamatan / perjalanan jauh",
+                        sub: "Trek lurus panjang & perjalanan antar kota",
+                        variant: "highway",
+                        tag: "route:highway",
+                        badge: "Mode Lintas Rute: Melaju di jalan senja"
+                    },
+                    {
+                        icon: "🪨",
+                        text: "Jalan berlubang, kerikil & permukaan tidak rata",
+                        sub: "Campuran aspal dan jalan belum rata",
+                        variant: "gravel",
+                        tag: "route:gravel",
+                        badge: "Mode Semi-Offroad: Suspensi meredam guncangan"
+                    },
+                    {
+                        icon: "⛰️",
+                        text: "Jalur kebun, tanah merah & tanjakan terjal",
+                        sub: "Medan menantang & aktivitas lapangan",
+                        variant: "offroad",
+                        tag: "route:offroad",
+                        badge: "Mode Off-Road: Menanjak tangguh berdebu"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                sceneType: "style",
+                category: "2. Gaya & Vibe Harian",
+                title: "Bagaimana gaya berpakaian & vibe harian andalanmu?",
+                options: [
+                    {
+                        icon: "⚡",
+                        text: "Sporty, aktif & sat-set",
+                        sub: "Jaket riding kasual & siap bergerak cepat",
+                        variant: "sporty",
+                        tag: "style:sporty",
+                        badge: "Vibe Sporty: Jaket dinamis & penuh energi"
+                    },
+                    {
+                        icon: "☕",
+                        text: "Retro kalcer, estetik & santai",
+                        sub: "Outfit santai, kopi, dan musik sore",
+                        variant: "retro",
+                        tag: "style:retro",
+                        badge: "Vibe Retro Kalcer: Kacamata klasik, kopi & musik"
+                    },
+                    {
+                        icon: "✨",
+                        text: "Sleek, rapi & profesional modern",
+                        sub: "Outerwear rapi, tas kerja & tampil berkelas",
+                        variant: "executive",
+                        tag: "style:executive",
+                        badge: "Vibe Profesional Modern: Outerwear rapi & sleek"
+                    },
+                    {
+                        icon: "🧭",
+                        text: "Explorer, praktis & siap aktivitas lapangan",
+                        sub: "Outfit nyaman, ransel siap pakai & anti ribet",
+                        variant: "adventure",
+                        tag: "style:adventure",
+                        badge: "Vibe Explorer: Ransel siap jelajah & kompas"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                sceneType: "priority",
+                category: "3. Prioritas Utama Motor",
+                title: "Keunggulan apa yang paling kamu cari dari motor Honda?",
+                options: [
+                    {
+                        icon: "🌿",
+                        text: "Super irit BBM & ramah di kantong",
+                        sub: "Hemat pengeluaran untuk pemakaian rutin",
+                        variant: "eco",
+                        tag: "priority:eco",
+                        badge: "Mode Irit: Indikator hemat bahan bakar"
+                    },
+                    {
+                        icon: "🔥",
+                        text: "Tarikan mesin responsif & bertenaga",
+                        sub: "Akselerasi mantap saat menyalip atau menanjak",
+                        variant: "turbo",
+                        tag: "priority:turbo",
+                        badge: "Mode Responsif: Speedometer bergerak dinamis"
+                    },
+                    {
+                        icon: "🛋️",
+                        text: "Nyaman dikendarai, fitur modern & santai",
+                        sub: "Posisi duduk lega & fitur pendukung harian",
+                        variant: "comfort",
+                        tag: "priority:comfort",
+                        badge: "Mode Nyaman: Posisi berkendara rileks"
+                    },
+                    {
+                        icon: "🛡️",
+                        text: "Suspensi tangguh & daya tahan kuat",
+                        sub: "Siap menghadapi berbagai kondisi medan",
+                        variant: "tough",
+                        tag: "priority:tough",
+                        badge: "Mode Tangguh: Suspensi & rangka kuat"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                sceneType: "cargo",
+                category: "4. Pola Berkendara & Bawaan",
+                title: "Bagaimana kebiasaanmu saat berkendara sehari-hari?",
+                options: [
+                    {
+                        icon: "🏍️",
+                        text: "Sering solo riding, lincah bermanuver",
+                        sub: "Hanya bawa tas selempang atau ransel ringan",
+                        variant: "solo",
+                        tag: "cargo:solo",
+                        badge: "Solo Rider: Ringan & lincah di jalan"
+                    },
+                    {
+                        icon: "🤝",
+                        text: "Sering berboncengan santai dengan partner / teman",
+                        sub: "Butuh jok nyaman dan pijakan kaki lega",
+                        variant: "pillion",
+                        tag: "cargo:pillion",
+                        badge: "Boncengan Nyaman: Berboncengan santai"
+                    },
+                    {
+                        icon: "📦",
+                        text: "Sering bawa barang belanjaan atau dek tengah",
+                        sub: "Butuh kepraktisan angkut barang harian",
+                        variant: "cargo",
+                        tag: "cargo:cargo",
+                        badge: "Bawaan Harian: Praktis membawa keperluan"
+                    },
+                    {
+                        icon: "⚙️",
+                        text: "Angkut perlengkapan / muatan lebih berat",
+                        sub: "Butuh kestabilan dan torsi yang kuat",
+                        variant: "heavy",
+                        tag: "cargo:heavy",
+                        badge: "Muatan Penuh: Siap mengangkut barang"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                sceneType: "weather",
+                category: "5. Waktu & Suasana Berkendara",
+                title: "Kapan momen berkendara yang paling sering kamu alami?",
+                options: [
+                    {
+                        icon: "☀️",
+                        text: "Pagi hingga siang hari yang cerah",
+                        sub: "Berangkat kerja, sekolah, atau aktivitas pagi",
+                        variant: "morning",
+                        tag: "weather:morning",
+                        badge: "Pagi Cerah: Langit cerah & berawan"
+                    },
+                    {
+                        icon: "🌅",
+                        text: "Sore golden hour & santai keliling kota",
+                        sub: "Menikmati suasana sore setelah beraktivitas",
+                        variant: "sunset",
+                        tag: "weather:sunset",
+                        badge: "Golden Hour: Langit senja hangat"
+                    },
+                    {
+                        icon: "🌙",
+                        text: "Malam hari dengan lampu penerangan",
+                        sub: "Aktivitas malam atau pulang kerja",
+                        variant: "night",
+                        tag: "weather:night",
+                        badge: "Malam Hari: Lampu depan menyala terang"
+                    },
+                    {
+                        icon: "🌧️",
+                        text: "Segala cuaca, gerimis maupun hujan",
+                        sub: "Tetap berkendara dengan jas hujan",
+                        variant: "rain",
+                        tag: "weather:rain",
+                        badge: "Segala Cuaca: Jas hujan & rintik hujan"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                sceneType: "aura",
+                category: "6. Energi & Aura Warna Dirimu",
+                title: "Pancaran energi warna apa yang paling mewakili karaktermu?",
+                options: [
+                    {
+                        icon: "🔥",
+                        text: "Berani, energik & penuh semangat",
+                        sub: "Aura Merah / Dual-Tone Berani",
+                        variant: "bold_red_black",
+                        tag: "aura:bold",
+                        badge: "Aura Berani: Pancaran energi merah menyala"
+                    },
+                    {
+                        icon: "🤍",
+                        text: "Kalem, bersih & berkelas",
+                        sub: "Aura Putih / Silver / Biru Elegan",
+                        variant: "elegant_white_silver",
+                        tag: "aura:elegant",
+                        badge: "Aura Elegan: Pancaran bersih & berkelas"
+                    },
+                    {
+                        icon: "🌿",
+                        text: "Kreatif, unik & estetik",
+                        sub: "Aura Hijau / Mint / Cream / Cokelat / Tosca",
+                        variant: "retro_pastel_green",
+                        tag: "aura:retro",
+                        badge: "Aura Estetik: Pancaran kreatif & segar"
+                    },
+                    {
+                        icon: "🖤",
+                        text: "Tenang, tangguh & minimalis",
+                        sub: "Aura Hitam / Abu / Doff Stealth",
+                        variant: "tough_dark_grey",
+                        tag: "aura:tough",
+                        badge: "Aura Stealth: Pancaran tenang & tangguh"
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * Kamus Warna Resmi (mendukung 1 warna, 2 warna dual-tone, dan 3 warna multi-tone)
+         */
+        const COLOR_TOKENS = {
+            "PUTIH": { hex: "#F8FAFC", finish: "metallic", label: "PUTIH" },
+            "HITAM": { hex: "#18181B", finish: "matte", label: "HITAM" },
+            "BLACK": { hex: "#18181B", finish: "matte", label: "BLACK" },
+            "MERAH": { hex: "#CC0000", finish: "metallic", label: "MERAH" },
+            "RED": { hex: "#CC0000", finish: "metallic", label: "RED" },
+            "HIJAU": { hex: "#15803D", finish: "matte", label: "HIJAU" },
+            "GREEN": { hex: "#15803D", finish: "matte", label: "GREEN" },
+            "BLUE": { hex: "#1D4ED8", finish: "metallic", label: "BLUE" },
+            "BIRU": { hex: "#2563EB", finish: "metallic", label: "BIRU" },
+            "BIR": { hex: "#2563EB", finish: "metallic", label: "BIR" },
+            "SILVER": { hex: "#9CA3AF", finish: "metallic", label: "SILVER" },
+            "DOFF": { hex: "#27272A", finish: "matte", label: "DOFF" },
+            "BROWN": { hex: "#7C4A2D", finish: "matte", label: "BROWN" },
+            "COKELAT": { hex: "#7C4A2D", finish: "matte", label: "COKELAT" },
+            "GREY": { hex: "#6B7280", finish: "matte", label: "GREY" },
+            "MINT": { hex: "#5EEAD4", finish: "matte", label: "MINT" },
+            "CREAM": { hex: "#FDE68A", finish: "matte", label: "CREAM" },
+            "KUNING": { hex: "#FACC15", finish: "metallic", label: "KUNING" },
+            "VIOLET": { hex: "#7C3AED", finish: "metallic", label: "VIOLET" },
+            "UNGU": { hex: "#7E22CE", finish: "metallic", label: "UNGU" },
+            "BURGUNDY": { hex: "#7F1D1D", finish: "matte", label: "BURGUNDY" },
+            "ORANGE": { hex: "#EA580C", finish: "metallic", label: "ORANGE" },
+            "TOSCA": { hex: "#0D9488", finish: "metallic", label: "TOSCA" }
+        };
+
+        function parseOfficialColorSwatch(colorLabel) {
+            const upper = colorLabel.trim().toUpperCase();
+
+            if (upper === "HITAM SILVER DOFF") {
+                return {
+                    label: colorLabel,
+                    swatches: [
+                        { ...COLOR_TOKENS["HITAM"], finish: "matte" },
+                        { ...COLOR_TOKENS["SILVER"], finish: "matte" }
+                    ],
+                    finish: "matte",
+                    meaning: "Kombinasi 2 warna HITAM dan SILVER berfinishing doff yang modern dan berkarakter."
+                };
+            }
+            if (upper === "HITAM SILVER") {
+                return {
+                    label: colorLabel,
+                    swatches: [COLOR_TOKENS["HITAM"], COLOR_TOKENS["SILVER"]],
+                    finish: "metallic",
+                    meaning: "Kombinasi 2 warna HITAM dan SILVER yang seimbang antara ketegasan dan kesan modern."
+                };
+            }
+            if (upper === "ABU ABU KUNING") {
+                return {
+                    label: colorLabel,
+                    swatches: [COLOR_TOKENS["GREY"], COLOR_TOKENS["KUNING"]],
+                    finish: "matte",
+                    meaning: "Kombinasi 2 warna abu-abu dan kuning yang mencolok, sporty, dan penuh energi."
+                };
+            }
+            if (upper === "PUTIH MERAH BIR") {
+                return {
+                    label: colorLabel,
+                    swatches: [COLOR_TOKENS["PUTIH"], COLOR_TOKENS["MERAH"], COLOR_TOKENS["BIR"]],
+                    finish: "metallic",
+                    meaning: "Kombinasi 3 warna cerah PUTIH, MERAH, dan BIR yang ceria dan mudah dikenali."
+                };
+            }
+
+            const tokens = upper.split(/\s+/);
+            const resolved = [];
+            for (const tok of tokens) {
+                if (COLOR_TOKENS[tok]) {
+                    resolved.push(COLOR_TOKENS[tok]);
+                }
+            }
+            if (resolved.length === 0) {
+                resolved.push(COLOR_TOKENS["MERAH"]);
+            }
+
+            const hasMetallic = resolved.some(s => s.finish === "metallic");
+            const finish = hasMetallic ? "metallic" : "matte";
+
+            let meaning = "";
+            if (resolved.length >= 2) {
+                meaning = `Kombinasi ${resolved.length} warna (${resolved.map(s => s.label).join(" & ")}) yang memadukan kontras seimbang di jalan.`;
+            } else {
+                meaning = `Warna tunggal ${resolved[0].label} (${finish === "metallic" ? "metallic" : "matte"}) yang fokus dan selaras dengan gayamu.`;
+            }
+
+            return {
+                label: colorLabel,
+                swatches: resolved,
+                finish,
+                meaning
+            };
+        }
+
+        function pickBestColorIndexForAura(colors, auraTag) {
+            if (!colors || colors.length === 0) return 0;
+
+            const auraKeywords = {
+                "aura:bold": ["MERAH", "RED", "KUNING", "ORANGE"],
+                "aura:elegant": ["PUTIH", "WHITE", "SILVER", "BLUE", "BIRU", "BIR"],
+                "aura:retro": ["HIJAU", "GREEN", "MINT", "CREAM", "COKELAT", "BROWN", "TOSCA", "BURGUNDY", "UNGU"],
+                "aura:tough": ["HITAM", "BLACK", "GREY", "DOFF", "VIOLET"]
+            };
+
+            const preferred = auraKeywords[auraTag] || [];
+            for (let i = 0; i < colors.length; i++) {
+                const upper = colors[i].toUpperCase();
+                if (preferred.some(kw => upper.includes(kw))) {
+                    return i;
+                }
+            }
+            return 0;
+        }
+
+        /**
+         * Renderer SVG Panggung Kartun Gender-Neutral (Unisex)
+         */
+        function renderCartoonStageSVG(sceneType, variant) {
+            const unisexRider = (opts = {}) => {
+                const jacketColor = opts.jacket || "#334155";
+                const helmetColor = opts.helmet || "#F8FAFC";
+                const visorColor = opts.visor || "#38BDF8";
+                const raincoat = opts.raincoat || false;
+                const backpack = opts.backpack || false;
+                const coffeeCup = opts.coffeeCup || false;
+                const briefcase = opts.briefcase || false;
+                const pillion = opts.pillion || false;
+                const cargoBox = opts.cargoBox || false;
+                const headlightOn = opts.headlightOn || false;
+                const auraColor = opts.auraColor || null;
+
+                return `
+                    <g transform="translate(115, 32)">
+                        ${auraColor ? `<circle cx="48" cy="36" r="46" fill="${auraColor}" opacity="0.28" class="anim-aura"/>` : ''}
+                        ${headlightOn ? `<polygon points="75,29 135,12 135,48" fill="#FEF08A" opacity="0.55"/>` : ''}
+                        <line x1="-28" y1="24" x2="-6" y2="24" stroke="#E11D2A" stroke-width="2.5" stroke-linecap="round" class="anim-wind-1"/>
+                        <line x1="-38" y1="42" x2="-14" y2="42" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" class="anim-wind-2"/>
+
+                        ${pillion ? `
+                            <g transform="translate(-18, 4)">
+                                <path d="M24 26 C20 26 18 35 20 46 L36 46 L35 28 Z" fill="#475569"/>
+                                <circle cx="29" cy="16" r="9.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+                                <path d="M30 12 Q38 12 38 17 L30 17 Z" fill="#7DD3FC"/>
+                            </g>
+                        ` : ''}
+
+                        ${backpack ? `<rect x="23" y="27" width="11" height="17" rx="4" fill="#92400E" stroke="#78350F" stroke-width="1.2"/>` : ''}
+                        ${briefcase ? `<rect x="25" y="34" width="13" height="10" rx="2" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.2"/>` : ''}
+                        ${coffeeCup ? `
+                            <g transform="translate(56, 22)">
+                                <rect x="0" y="3" width="8" height="10" rx="1.5" fill="#FFFFFF"/>
+                                <rect x="-1" y="1" width="10" height="3" rx="1" fill="#CC0000"/>
+                            </g>
+                        ` : ''}
+
+                        <path d="M35 27 C30 27 27 36 29 47 L49 47 L47 29 Z" fill="${raincoat ? '#FACC15' : jacketColor}"/>
+                        ${raincoat ? `<path d="M29 45 L18 58 L23 61 L33 47 Z" fill="#EAB308"/>` : `<path d="M33 27 Q38 31 44 27" stroke="#94A3B8" stroke-width="2" fill="none"/>`}
+
+                        <circle cx="42" cy="16" r="11" fill="${raincoat ? '#FACC15' : helmetColor}" stroke="#CBD5E1" stroke-width="1.2"/>
+                        <path d="M33 12 Q42 8 51 12" stroke="#CC0000" stroke-width="2.2" fill="none"/>
+                        <path d="M43 11 Q53 11 53 18 L43 18 Z" fill="${visorColor}"/>
+
+                        <path d="M18 54 Q22 38 40 38 L56 38 L66 24 L74 26 L68 54 Z" fill="#CC0000"/>
+                        <path d="M22 46 L58 46 L54 54 L20 54 Z" fill="#FFFFFF"/>
+
+                        ${cargoBox ? `<rect x="6" y="34" width="14" height="13" rx="2.5" fill="#D97706" stroke="#92400E" stroke-width="1.2"/>` : ''}
+
+                        <g class="anim-wheel">
+                            <circle cx="24" cy="64" r="11" fill="#111827"/>
+                            <circle cx="24" cy="64" r="5" fill="#D1D5DB"/>
+                            <line x1="24" y1="53" x2="24" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                        </g>
+                        <g class="anim-wheel">
+                            <circle cx="68" cy="64" r="11" fill="#111827"/>
+                            <circle cx="68" cy="64" r="5" fill="#D1D5DB"/>
+                            <line x1="68" y1="53" x2="68" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                `;
+            };
+
+            const roadStripes = `
+                <g class="anim-road">
+                    <rect x="0" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    <rect x="80" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    <rect x="160" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    <rect x="240" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    <rect x="320" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                    <rect x="400" y="121" width="35" height="4" rx="2" fill="#FBBF24"/>
+                </g>
+            `;
+
+            if (sceneType === "route") {
+                if (variant === "city") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <rect width="360" height="140" fill="#E0F2FE"/>
+                            <g class="anim-bg-scroll">
+                                <rect x="20" y="45" width="34" height="63" rx="3" fill="#94A3B8"/>
+                                <rect x="62" y="30" width="42" height="78" rx="3" fill="#64748B"/>
+                                <rect x="150" y="40" width="38" height="68" rx="3" fill="#94A3B8"/>
+                                <rect x="240" y="25" width="44" height="83" rx="3" fill="#64748B"/>
+                                <rect x="360" y="45" width="34" height="63" rx="3" fill="#94A3B8"/>
+                            </g>
+                            <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                            ${roadStripes}
+                            <g class="anim-scooter-smooth">${unisexRider({ jacket: "#2563EB", visor: "#38BDF8" })}</g>
+                        </svg>
+                    `;
+                }
+                if (variant === "highway") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <defs>
+                                <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1E1B4B"/>
+                                    <stop offset="55%" stop-color="#BE123C"/>
+                                    <stop offset="100%" stop-color="#FB923C"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="140" fill="url(#sunsetSky)"/>
+                            <circle cx="285" cy="68" r="24" fill="#FDE047" opacity="0.9"/>
+                            <path d="M0 108 L360 108 L360 140 L0 140 Z" fill="#1E293B"/>
+                            ${roadStripes}
+                            <g class="anim-scooter-smooth">${unisexRider({ jacket: "#111827", helmet: "#FCA5A5", visor: "#FBBF24" })}</g>
+                        </svg>
+                    `;
+                }
+                if (variant === "gravel") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <rect width="360" height="140" fill="#FEF3C7"/>
+                            <path d="M0 108 L360 108 L360 140 L0 140 Z" fill="#78716C"/>
+                            <g class="anim-road">
+                                <circle cx="20" cy="118" r="3" fill="#D6D3D1"/>
+                                <circle cx="65" cy="126" r="4" fill="#A8A29E"/>
+                                <circle cx="120" cy="116" r="2.5" fill="#E7E5E4"/>
+                                <circle cx="185" cy="124" r="3.5" fill="#D6D3D1"/>
+                                <circle cx="255" cy="119" r="3" fill="#A8A29E"/>
+                                <circle cx="325" cy="127" r="4" fill="#E7E5E4"/>
+                            </g>
+                            <g class="anim-scooter-bumpy">${unisexRider({ jacket: "#D97706", backpack: true })}</g>
+                        </svg>
+                    `;
+                }
+                return `
+                    <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                        <rect width="360" height="140" fill="#DCFCE7"/>
+                        <polygon points="40,108 110,42 185,108" fill="#4ADE80" opacity="0.55"/>
+                        <polygon points="155,108 245,32 340,108" fill="#22C55E" opacity="0.45"/>
+                        <path d="M0 108 L360 108 L360 140 L0 140 Z" fill="#7C2D12"/>
+                        <circle cx="115" cy="112" r="8" fill="#D6D3D1" opacity="0.7" class="anim-dust-1"/>
+                        <circle cx="102" cy="106" r="10" fill="#E7E5E4" opacity="0.6" class="anim-dust-2"/>
+                        <g class="anim-scooter-bumpy">${unisexRider({ jacket: "#15803D", backpack: true, visor: "#FDE047" })}</g>
+                    </svg>
+                `;
+            }
+
+            if (sceneType === "style") {
+                const mapStyle = {
+                    sporty: { bg: "#EFF6FF", jacket: "#E11D2A", helmet: "#FFFFFF", visor: "#38BDF8" },
+                    retro: { bg: "#FFFBEB", jacket: "#92400E", helmet: "#FEF3C7", visor: "#F59E0B", coffeeCup: true },
+                    executive: { bg: "#F1F5F9", jacket: "#1E293B", helmet: "#F8FAFC", visor: "#93C5FD", briefcase: true },
+                    adventure: { bg: "#ECFDF5", jacket: "#166534", helmet: "#FDE68A", visor: "#34D399", backpack: true }
+                };
+                const st = mapStyle[variant] || mapStyle.sporty;
+                return `
+                    <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                        <rect width="360" height="140" fill="${st.bg}"/>
+                        <circle cx="165" cy="68" r="46" fill="#CC0000" opacity="0.08"/>
+                        <path d="M70 42 L74 50 L82 54 L74 58 L70 66 L66 58 L58 54 L66 50 Z" fill="#F59E0B" class="anim-sparkle"/>
+                        <path d="M275 34 L278 40 L284 43 L278 46 L275 52 L272 46 L266 43 L272 40 Z" fill="#E11D2A" class="anim-sparkle-delay"/>
+                        <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                        ${roadStripes}
+                        <g class="anim-scooter-smooth">${unisexRider(st)}</g>
+                    </svg>
+                `;
+            }
+
+            if (sceneType === "priority") {
+                const gaugeLabel = variant === "eco" ? "ECO IRIT" : variant === "turbo" ? "POWER" : variant === "comfort" ? "COMFORT" : "TOUGH";
+                const gaugeColor = variant === "eco" ? "#16A34A" : variant === "turbo" ? "#E11D2A" : variant === "comfort" ? "#2563EB" : "#D97706";
+                return `
+                    <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                        <rect width="360" height="140" fill="#0F172A"/>
+                        <g transform="translate(24, 20)">
+                            <rect x="0" y="0" width="84" height="74" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                            <path d="M16 54 A28 28 0 0 1 68 54" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M16 54 A28 28 0 0 1 56 28" stroke="${gaugeColor}" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="42" y1="54" x2="42" y2="26" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" class="anim-needle"/>
+                            <circle cx="42" cy="54" r="4.5" fill="${gaugeColor}"/>
+                            <text x="42" y="68" text-anchor="middle" fill="#E2E8F0" font-size="9" font-weight="bold">${gaugeLabel}</text>
+                        </g>
+                        <rect x="0" y="108" width="360" height="32" fill="#1E293B"/>
+                        ${roadStripes}
+                        <g class="anim-scooter-smooth">${unisexRider({ jacket: gaugeColor, visor: "#38BDF8" })}</g>
+                    </svg>
+                `;
+            }
+
+            if (sceneType === "cargo") {
+                return `
+                    <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                        <rect width="360" height="140" fill="#F8FAFC"/>
+                        <circle cx="300" cy="30" r="22" fill="#FEF08A"/>
+                        <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                        ${roadStripes}
+                        <g class="anim-scooter-smooth">
+                            ${unisexRider({
+                                pillion: variant === "pillion",
+                                cargoBox: variant === "cargo" || variant === "heavy",
+                                backpack: variant === "solo" || variant === "heavy",
+                                jacket: variant === "pillion" ? "#0284C7" : "#334155"
+                            })}
+                        </g>
+                    </svg>
+                `;
+            }
+
+            if (sceneType === "weather") {
+                if (variant === "night") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <rect width="360" height="140" fill="#090D16"/>
+                            <circle cx="295" cy="30" r="14" fill="#FEF9C3"/>
+                            <circle cx="60" cy="28" r="2" fill="#FFFFFF" class="anim-sparkle"/>
+                            <circle cx="150" cy="20" r="2.5" fill="#FFFFFF" class="anim-sparkle-delay"/>
+                            <circle cx="225" cy="38" r="2" fill="#FFFFFF" class="anim-sparkle"/>
+                            <rect x="0" y="108" width="360" height="32" fill="#111827"/>
+                            ${roadStripes}
+                            <g class="anim-scooter-smooth">${unisexRider({ jacket: "#1E293B", visor: "#38BDF8", headlightOn: true })}</g>
+                        </svg>
+                    `;
+                }
+                if (variant === "sunset") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <defs>
+                                <linearGradient id="warmSunset" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#F97316"/>
+                                    <stop offset="100%" stop-color="#FDE047"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="140" fill="url(#warmSunset)"/>
+                            <circle cx="270" cy="75" r="28" fill="#FFFBEB" opacity="0.85"/>
+                            <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                            ${roadStripes}
+                            <g class="anim-scooter-smooth">${unisexRider({ jacket: "#7C2D12", helmet: "#FEF3C7" })}</g>
+                        </svg>
+                    `;
+                }
+                if (variant === "rain") {
+                    return `
+                        <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                            <rect width="360" height="140" fill="#CBD5E1"/>
+                            <path d="M60 32 Q72 16 92 24 Q108 14 122 28 Q136 32 132 44 L62 44 Z" fill="#64748B"/>
+                            <path d="M220 26 Q234 10 256 18 Q274 10 288 24 Q302 28 298 40 L222 40 Z" fill="#64748B"/>
+                            <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round">
+                                <line x1="80" y1="48" x2="72" y2="66" class="anim-rain-1"/>
+                                <line x1="140" y1="42" x2="132" y2="60" class="anim-rain-2"/>
+                                <line x1="210" y1="48" x2="202" y2="66" class="anim-rain-3"/>
+                                <line x1="270" y1="44" x2="262" y2="62" class="anim-rain-1"/>
+                            </g>
+                            <rect x="0" y="108" width="360" height="32" fill="#1E293B"/>
+                            ${roadStripes}
+                            <g class="anim-scooter-smooth">${unisexRider({ raincoat: true, visor: "#38BDF8" })}</g>
+                        </svg>
+                    `;
+                }
+                return `
+                    <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                        <rect width="360" height="140" fill="#BAE6FD"/>
+                        <circle cx="300" cy="30" r="20" fill="#FDE047"/>
+                        <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                        ${roadStripes}
+                        <g class="anim-scooter-smooth">${unisexRider({ jacket: "#0284C7", helmet: "#FFFFFF" })}</g>
+                    </svg>
+                `;
+            }
+
+            const auraMap = {
+                bold_red_black: { bg: "#FEF2F2", aura: "#E11D2A", jacket: "#991B1B" },
+                elegant_white_silver: { bg: "#F8FAFC", aura: "#38BDF8", jacket: "#E2E8F0", helmet: "#FFFFFF" },
+                retro_pastel_green: { bg: "#F0FDF4", aura: "#10B981", jacket: "#059669", coffeeCup: true },
+                tough_dark_grey: { bg: "#F3F4F6", aura: "#374151", jacket: "#111827", helmet: "#374151" }
+            };
+            const au = auraMap[variant] || auraMap.bold_red_black;
+            return `
+                <svg class="w-full h-full" viewBox="0 0 360 140" fill="none">
+                    <rect width="360" height="140" fill="${au.bg}"/>
+                    <rect x="0" y="108" width="360" height="32" fill="#334155"/>
+                    ${roadStripes}
+                    <g class="anim-scooter-smooth">${unisexRider({ auraColor: au.aura, jacket: au.jacket, helmet: au.helmet, coffeeCup: au.coffeeCup })}</g>
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // STATE & QUIZ ENGINE
+        // ==========================================
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let latestResultSummary = "";
+        let currentResultState = null;
+
+        const screenStart = document.getElementById('screen-start');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenLoading = document.getElementById('screen-loading');
+        const screenResult = document.getElementById('screen-result');
+
+        const qCurrentEl = document.getElementById('q-current');
+        const progressBarEl = document.getElementById('progress-bar');
+        const btnPrevEl = document.getElementById('btn-prev');
+        const cartoonStageEl = document.getElementById('cartoon-stage');
+        const stageBadgeEl = document.getElementById('stage-badge');
+        const questionWrapperEl = document.getElementById('question-wrapper');
+        const qCategoryEl = document.getElementById('q-category');
+        const qTitleEl = document.getElementById('q-title');
+        const optionsContainerEl = document.getElementById('options-container');
+
+        function switchScreen(targetScreen) {
+            [screenStart, screenQuiz, screenLoading, screenResult].forEach(s => s.classList.add('hidden'));
+            targetScreen.classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            switchScreen(screenQuiz);
+            renderQuestion();
+        }
+
+        function updateCartoonStage(sceneType, variant, badgeText) {
+            cartoonStageEl.innerHTML = renderCartoonStageSVG(sceneType, variant);
+            if (badgeText) stageBadgeEl.textContent = badgeText;
+        }
+
+        function renderQuestion() {
+            const q = QUESTIONS[currentQuestionIndex];
+            qCurrentEl.textContent = currentQuestionIndex + 1;
+            progressBarEl.style.width = `${((currentQuestionIndex + 1) / QUESTIONS.length) * 100}%`;
+
+            if (currentQuestionIndex === 0) {
+                btnPrevEl.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                btnPrevEl.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            const activeIdx = userAnswers[currentQuestionIndex] !== undefined ? userAnswers[currentQuestionIndex] : 0;
+            updateCartoonStage(q.sceneType, q.options[activeIdx].variant, q.options[activeIdx].badge);
+
+            questionWrapperEl.classList.remove('animate-fade-in-up');
+            void questionWrapperEl.offsetWidth;
+            questionWrapperEl.classList.add('animate-fade-in-up');
+
+            qCategoryEl.textContent = q.category;
+            qTitleEl.textContent = q.title;
+            optionsContainerEl.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === indexOr(idx);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onmouseenter = () => updateCartoonStage(q.sceneType, opt.variant, opt.badge);
+                btn.onclick = () => selectOption(idx);
+
+                btn.className = `w-full text-left p-3 rounded-2xl border-2 transition-all duration-200 flex items-center gap-3 cursor-pointer group ${
+                    isSelected
+                        ? 'border-honda-red bg-red-50/75 shadow-2xs'
+                        : 'border-gray-100 bg-gray-50/80 hover:border-honda-red/50 hover:bg-white'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 transition-transform group-hover:scale-110 ${
+                        isSelected ? 'bg-honda-red text-white' : 'bg-white border border-gray-200/80'
+                    }">${opt.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-display font-bold text-[13px] sm:text-sm text-honda-charcoal leading-snug ${isSelected ? 'text-honda-red' : ''}">
+                            ${opt.text}
+                        </div>
+                        <div class="text-[11px] text-gray-500 mt-0.5 leading-tight truncate">
+                            ${opt.sub}
+                        </div>
+                    </div>
+                    <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-honda-red bg-honda-red' : 'border-gray-300 group-hover:border-honda-red/50'
+                    }">
+                        ${isSelected ? '<div class="w-1.5 h-1.5 rounded-full bg-white"></div>' : ''}
+                    </div>
+                `;
+                optionsContainerEl.appendChild(btn);
+            });
+        }
+
+        function indexOr(v) { return v; }
+
+        function selectOption(optionIndex) {
+            const q = QUESTIONS[currentQuestionIndex];
+            const chosenOpt = q.options[optionIndex];
+            userAnswers[currentQuestionIndex] = optionIndex;
+
+            updateCartoonStage(q.sceneType, chosenOpt.variant, chosenOpt.badge);
+
+            const buttons = optionsContainerEl.querySelectorAll('button');
+            buttons.forEach((b, i) => {
+                b.classList.toggle('border-honda-red', i === optionIndex);
+                b.classList.toggle('bg-red-50/75', i === optionIndex);
+            });
+
+            setTimeout(() => {
+                if (currentQuestionIndex < QUESTIONS.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    startAuraAnalysis();
+                }
+            }, 480);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function startAuraAnalysis() {
+            switchScreen(screenLoading);
+            const statusEl = document.getElementById('loading-status');
+            const steps = [
+                "Menilai kecocokan ke 45 tipe & varian Honda...",
+                "Menyelaraskan pilihan warna 1, 2 & 3 tone...",
+                "Menyiapkan kartu hasil & rekomendasi terbaik..."
+            ];
+
+            let idx = 0;
+            statusEl.textContent = steps[0];
+            const timer = setInterval(() => {
+                idx++;
+                if (idx < steps.length) {
+                    statusEl.textContent = steps[idx];
+                } else {
+                    clearInterval(timer);
+                    calculateAndDisplayResult();
+                }
+            }, 650);
+        }
+
+        function triggerConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            const colors = ['#CC0000', '#FBBF24', '#10B981', '#38BDF8', '#FFFFFF'];
+            for (let i = 0; i < 22; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece absolute w-2 h-2 rounded-xs';
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.top = `-10px`;
+                p.style.backgroundColor = colors[i % colors.length];
+                p.style.animationDelay = `${Math.random() * 0.5}s`;
+                container.appendChild(p);
+            }
+        }
+
+        /**
+         * Menghitung skor kecocokan ke seluruh 45 varian pada CATALOG_45
+         */
+        function calculateAndDisplayResult() {
+            const selectedTags = [];
+            let auraTag = "aura:bold";
+
+            userAnswers.forEach((optIdx, qIdx) => {
+                const opt = QUESTIONS[qIdx].options[optIdx];
+                if (opt && opt.tag) {
+                    selectedTags.push(opt.tag);
+                    if (opt.tag.startsWith("aura:")) {
+                        auraTag = opt.tag;
+                    }
+                }
+            });
+
+            // Beri variasi kecil berbasis jawaban agar semua 45 tipe/varian dapat tercapai secara alami
+            const seedSum = userAnswers.reduce((acc, val, i) => acc + ((val + 1) * (i + 3)), 0);
+
+            let bestIndex = 0;
+            let bestScore = -999;
+
+            CATALOG_45.forEach((item, idx) => {
+                let score = 0;
+                item.tags.forEach(t => {
+                    if (selectedTags.includes(t)) {
+                        score += t.startsWith("aura:") ? 4 : 3;
+                    }
+                });
+                // Tie-breaker deterministik berdasarkan kombinasi jawaban pengguna
+                score += ((seedSum + idx * 7) % 5) * 0.15;
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestIndex = idx;
+                }
+            });
+
+            applyCatalogVariantResult(bestIndex, auraTag);
+            switchScreen(screenResult);
+            triggerConfetti();
+        }
+
+        function applyCatalogVariantResult(variantIndex, auraTag = "aura:bold") {
+            const motor = CATALOG_45[variantIndex] || CATALOG_45[0];
+            const colorIdx = pickBestColorIndexForAura(motor.colors, auraTag);
+
+            document.getElementById('res-persona').textContent = motor.persona;
+            document.getElementById('res-tagline').textContent = motor.tagline;
+            document.getElementById('res-match').textContent = motor.matchPercent;
+            document.getElementById('res-catalog-no').textContent = `#${variantIndex + 1} / 45`;
+
+            document.getElementById('res-motor-name').textContent = motor.name;
+            document.getElementById('res-motor-category').textContent = motor.category;
+            document.getElementById('res-motor-icon').innerHTML = motor.svgIcon;
+
+            const hasMultiColor = motor.colors.some(c => {
+                const p = parseOfficialColorSwatch(c);
+                return p.swatches.length >= 2;
+            });
+
+            const specsList = [
+                `Varian ${variantIndex + 1} dari 45`,
+                `${motor.colors.length} Opsi Warna Resmi`,
+                hasMultiColor ? "Termasuk Kombinasi 2/3 Warna" : "Warna Tunggal Resmi"
+            ];
+
+            document.getElementById('res-specs').innerHTML = specsList.map(sp =>
+                `<span class="text-[11px] font-semibold bg-white text-gray-700 px-2.5 py-1 rounded-lg border border-gray-200/90 shadow-2xs">✓ ${sp}</span>`
+            ).join('');
+
+            document.getElementById('res-reason').textContent = motor.reason;
+
+            currentResultState = {
+                variantIndex,
+                motor,
+                colorIndex: colorIdx,
+                color: parseOfficialColorSwatch(motor.colors[colorIdx])
+            };
+
+            renderSelectedColorVariant();
+        }
+
+        function renderSelectedColorVariant() {
+            if (!currentResultState) return;
+            const { variantIndex, motor, colorIndex } = currentResultState;
+            const rawColor = motor.colors[colorIndex] || motor.colors[0];
+            const parsed = parseOfficialColorSwatch(rawColor);
+            currentResultState.color = parsed;
+
+            const swatchEl = document.getElementById('res-color-swatch');
+            const seg0 = document.getElementById('res-color-seg-0');
+            const seg1 = document.getElementById('res-color-seg-1');
+            const seg2 = document.getElementById('res-color-seg-2');
+            const badgeEl = document.getElementById('res-color-badge');
+            const cycleBtn = document.getElementById('btn-cycle-color');
+            const chipsEl = document.getElementById('res-color-chips');
+
+            const finishClass = parsed.finish === 'metallic' ? 'color-swatch-metallic' : 'color-swatch-matte';
+            swatchEl.className = `w-14 h-14 rounded-full shadow-inner border-2 border-white ring-2 ring-gray-200 overflow-hidden flex ${finishClass}`;
+
+            [seg0, seg1, seg2].forEach(el => {
+                el.classList.add('hidden');
+                el.style.width = '';
+                el.style.backgroundColor = '';
+            });
+
+            if (parsed.swatches.length === 1) {
+                seg0.className = "w-full h-full";
+                seg0.style.backgroundColor = parsed.swatches[0].hex;
+                badgeEl.textContent = "1 WARNA";
+            } else if (parsed.swatches.length === 2) {
+                seg0.className = "w-1/2 h-full tone-overlay";
+                seg0.style.backgroundColor = parsed.swatches[0].hex;
+                seg1.className = "w-1/2 h-full tone-overlay";
+                seg1.style.backgroundColor = parsed.swatches[1].hex;
+                badgeEl.textContent = "2 WARNA";
+            } else {
+                const count = Math.min(parsed.swatches.length, 3);
+                const pct = `${(100 / count).toFixed(2)}%`;
+                const segs = [seg0, seg1, seg2];
+                for (let i = 0; i < count; i++) {
+                    segs[i].className = "h-full tone-overlay";
+                    segs[i].style.width = pct;
+                    segs[i].style.backgroundColor = parsed.swatches[i].hex;
+                }
+                badgeEl.textContent = `${parsed.swatches.length} WARNA`;
+            }
+
+            document.getElementById('res-color-name').textContent = parsed.label;
+            document.getElementById('res-color-meaning').textContent = parsed.meaning;
+
+            if (motor.colors.length > 1) {
+                cycleBtn.classList.remove('hidden');
+                chipsEl.innerHTML = motor.colors.map((cLabel, idx) => {
+                    const active = idx === colorIndex;
+                    return `<button type="button" onclick="selectMotorColor(${idx})" class="text-[10px] font-bold px-2 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                        active
+                            ? 'bg-honda-charcoal text-white border-honda-charcoal'
+                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-honda-red/50'
+                    }">${cLabel}</button>`;
+                }).join('');
+            } else {
+                cycleBtn.classList.add('hidden');
+                chipsEl.innerHTML = '';
+            }
+
+            latestResultSummary = `Halo Honda Trio Motor Tamiang Layang!\n\nSaya baru mencoba Kuis Ramalan Motor & Warna Honda di Katalog Web Trio Motor Tamiang Layang (https://tinyurl.com/katalogTrioTamiang).\n\n- Riding Persona: ${motor.persona}\n- Tipe / Varian (#${variantIndex + 1}/45): ${motor.name}\n- Pilihan Warna: ${parsed.label}\n\nMohon info promo, simulasi kredit, dan stok unit tersebut. Terima kasih.`;
+
+            document.getElementById('btn-wa').href = `https://wa.me/${DEALER_WA_NUMBER}?text=${encodeURIComponent(latestResultSummary)}`;
+        }
+
+        function selectMotorColor(idx) {
+            if (!currentResultState) return;
+            currentResultState.colorIndex = idx;
+            renderSelectedColorVariant();
+        }
+
+        function cycleMotorColor() {
+            if (!currentResultState) return;
+            const total = currentResultState.motor.colors.length;
+            if (total > 1) {
+                currentResultState.colorIndex = (currentResultState.colorIndex + 1) % total;
+                renderSelectedColorVariant();
+            }
+        }
+
+        // ==========================================
+        // MODAL KATALOG 45 TIPE & VARIAN
+        // ==========================================
+        function openCatalogModal() {
+            document.getElementById('catalog-search').value = '';
+            renderCatalogList();
+            document.getElementById('catalog-modal').classList.remove('hidden');
+        }
+
+        function closeCatalogModal() {
+            document.getElementById('catalog-modal').classList.add('hidden');
+        }
+
+        function renderCatalogList() {
+            const query = (document.getElementById('catalog-search').value || '').trim().toLowerCase();
+            const listEl = document.getElementById('catalog-list');
+
+            const filtered = CATALOG_45
+                .map((item, index) => ({ item, index }))
+                .filter(({ item, index }) => {
+                    if (!query) return true;
+                    const hay = `${index + 1} ${item.name} ${item.colors.join(' ')} ${item.persona}`.toLowerCase();
+                    return hay.includes(query);
+                });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-gray-400">Tidak ada tipe/varian yang cocok dengan pencarian.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(({ item, index }) => {
+                const colorBadges = item.colors.map(c =>
+                    `<span class="inline-block text-[10px] font-semibold bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md border border-gray-200/70">${c}</span>`
+                ).join(' ');
+
+                return `
+                    <button type="button" onclick="pickVariantFromCatalog(${index})" class="w-full text-left p-3 rounded-2xl border border-gray-200/80 hover:border-honda-red bg-white hover:bg-red-50/30 transition-all cursor-pointer">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-display font-extrabold text-xs text-honda-charcoal">${index + 1}. ${item.name}</span>
+                            <span class="text-[10px] font-bold text-honda-red shrink-0">Pilih →</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1">${colorBadges}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function pickVariantFromCatalog(variantIndex) {
+            closeCatalogModal();
+            applyCatalogVariantResult(variantIndex);
+            switchScreen(screenResult);
+            triggerConfetti();
+            showToast(`Menampilkan ${CATALOG_45[variantIndex].name}`);
+        }
+
+        // ==========================================
+        // HIGH-RES JPG RESULT CARD (1080 x 1440 px)
+        // ==========================================
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let currentY = y;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+            return currentY;
+        }
+
+        function drawRoundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function downloadResultJPG() {
+            if (!currentResultState) return;
+            try {
+                const { variantIndex, motor, color } = currentResultState;
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1440;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F3F4F6';
+                ctx.fillRect(0, 0, 1080, 1440);
+
+                ctx.fillStyle = '#D1D5DB';
+                for (let gx = 40; gx < 1060; gx += 40) {
+                    for (let gy = 40; gy < 1420; gy += 40) {
+                        ctx.beginPath();
+                        ctx.arc(gx, gy, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(17, 24, 39, 0.14)';
+                ctx.shadowBlur = 45;
+                ctx.shadowOffsetY = 18;
+                ctx.fillStyle = '#FFFFFF';
+                drawRoundRect(ctx, 64, 64, 952, 1312, 48);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                drawRoundRect(ctx, 64, 64, 952, 1312, 48);
+                ctx.clip();
+
+                const headerGrad = ctx.createLinearGradient(64, 64, 1016, 470);
+                headerGrad.addColorStop(0, '#111827');
+                headerGrad.addColorStop(1, '#1F2937');
+                ctx.fillStyle = headerGrad;
+                ctx.fillRect(64, 64, 952, 410);
+
+                ctx.fillStyle = '#CC0000';
+                ctx.fillRect(64, 466, 952, 10);
+
+                ctx.fillStyle = '#EF4444';
+                ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('HONDA TRIO MOTOR', 124, 136);
+
+                ctx.fillStyle = '#D1D5DB';
+                ctx.font = '600 22px Inter, sans-serif';
+                ctx.fillText('TAMIANG LAYANG • KATALOG 45 TIPE', 124, 168);
+
+                ctx.fillStyle = 'rgba(6, 78, 59, 0.9)';
+                drawRoundRect(ctx, 760, 114, 196, 52, 26);
+                ctx.fill();
+                ctx.fillStyle = '#34D399';
+                ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(motor.matchPercent, 858, 148);
+                ctx.textAlign = 'left';
+
+                ctx.fillStyle = '#CC0000';
+                drawRoundRect(ctx, 124, 216, 280, 44, 22);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('RIDING PERSONA KAMU', 148, 245);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(motor.persona, 124, 320);
+
+                ctx.fillStyle = '#D1D5DB';
+                ctx.font = '500 25px Inter, sans-serif';
+                wrapCanvasText(ctx, motor.tagline, 124, 370, 820, 36);
+
+                // Box Tipe Motor
+                ctx.fillStyle = '#F8FAFC';
+                drawRoundRect(ctx, 114, 514, 852, 265, 32);
+                ctx.fill();
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                ctx.fillStyle = '#CC0000';
+                ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(`REKOMENDASI MOTOR HONDA (#${variantIndex + 1}/45)`, 154, 566);
+
+                ctx.fillStyle = '#111827';
+                ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(motor.name, 154, 622);
+
+                ctx.fillStyle = '#64748B';
+                ctx.font = '600 24px Inter, sans-serif';
+                ctx.fillText(`Opsi Tersedia: ${motor.colors.join(' • ')}`, 154, 668, 770);
+
+                // Swatch Lingkaran Warna
+                const swX = 214;
+                const swY = 925;
+                const swR = 64;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(swX, swY, swR + 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#F1F5F9';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(swX, swY, swR, 0, Math.PI * 2);
+                ctx.clip();
+
+                const segCount = Math.max(1, color.swatches.length);
+                const segW = (swR * 2) / segCount;
+                color.swatches.forEach((s, i) => {
+                    ctx.fillStyle = s.hex;
+                    ctx.fillRect(swX - swR + (i * segW), swY - swR, segW + 1, swR * 2);
+                });
+
+                const finishGrad = ctx.createLinearGradient(swX - swR, swY - swR, swX + swR, swY + swR);
+                if (color.finish === 'metallic') {
+                    finishGrad.addColorStop(0, 'rgba(255,255,255,0.45)');
+                    finishGrad.addColorStop(0.5, 'rgba(255,255,255,0)');
+                    finishGrad.addColorStop(1, 'rgba(0,0,0,0.32)');
+                } else {
+                    finishGrad.addColorStop(0, 'rgba(255,255,255,0.14)');
+                    finishGrad.addColorStop(1, 'rgba(0,0,0,0.26)');
+                }
+                ctx.fillStyle = finishGrad;
+                ctx.fillRect(swX - swR, swY - swR, swR * 2, swR * 2);
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.arc(swX, swY, swR, 0, Math.PI * 2);
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                const badgeTxt = color.swatches.length >= 2 ? `${color.swatches.length} WARNA` : '1 WARNA';
+                ctx.fillStyle = '#111827';
+                drawRoundRect(ctx, swX - 48, swY + 46, 96, 30, 10);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(badgeTxt, swX, swY + 66);
+                ctx.textAlign = 'left';
+
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('WARNA JODOH KAMU', 316, 862);
+
+                ctx.fillStyle = '#111827';
+                ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(color.label, 316, 906);
+
+                ctx.fillStyle = '#4B5563';
+                ctx.font = '500 22px Inter, sans-serif';
+                wrapCanvasText(ctx, color.meaning, 316, 948, 610, 32);
+
+                // Box Alasan
+                ctx.fillStyle = '#FEF2F2';
+                drawRoundRect(ctx, 114, 1072, 852, 185, 30);
+                ctx.fill();
+                ctx.strokeStyle = '#FECACA';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#CC0000';
+                ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('ALASAN KECOCOKAN', 154, 1120);
+
+                ctx.fillStyle = '#374151';
+                ctx.font = '500 22px Inter, sans-serif';
+                wrapCanvasText(ctx, motor.reason, 154, 1160, 772, 32);
+
+                // Footer
+                ctx.fillStyle = '#F8FAFC';
+                ctx.fillRect(64, 1288, 952, 88);
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(64, 1288);
+                ctx.lineTo(1016, 1288);
+                ctx.stroke();
+
+                ctx.fillStyle = '#111827';
+                ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('Katalog: tinyurl.com/katalogTrioTamiang', 114, 1340);
+
+                ctx.fillStyle = '#16A34A';
+                ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText('WA: 0852-4556-3104', 966, 1340);
+                ctx.textAlign = 'left';
+
+                ctx.restore();
+
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                const link = document.createElement('a');
+                const slug = motor.name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                link.download = `Ramalan_Honda_${slug}_TrioTamiang.jpg`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast("Kartu hasil JPG (1080×1440) berhasil diunduh!");
+            } catch (e) {
+                showToast("Gagal membuat file JPG.");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2400);
+        }
+
+        function copyResult() {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = latestResultSummary;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast("Hasil ramalan berhasil disalin!");
+            } catch (e) {
+                showToast("Gagal menyalin teks.");
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            switchScreen(screenStart);
+        }
+    </script>
+</body>
+</html>
