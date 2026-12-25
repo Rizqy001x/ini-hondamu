@@ -43,6 +43,20 @@
     }
   };
 
+  // Musik latar gaya kuis (berulang), mulai setelah sentuhan pertama
+  const MELODI = [523,0,659,784,0,659,587,0, 440,0,523,659,0,523,587,659];
+  const BASS = [131,110,87,98];
+  let langkah = 0, musik = null;
+  function ketuk() {
+    if (bisu || document.hidden) return;
+    const n = MELODI[langkah % 16];
+    if (n) nada(n, 0, 0.22, 'triangle', 0.05);
+    if (langkah % 2 === 0) nada(BASS[Math.floor(langkah / 8) % 4] * (langkah % 4 ? 2 : 1), 0, 0.24, 'sine', 0.09);
+    else nada(3000, 0, 0.03, 'square', 0.008);
+    langkah++;
+  }
+  document.addEventListener('click', () => { if (!musik) musik = setInterval(ketuk, 260); }, true);
+
   // Suara tiap tombol
   const TOMBOL = {
     startQuiz: 'mulai', prevQuestion: 'kembali', openCatalogModal: 'buka', closeCatalogModal: 'tutup',
