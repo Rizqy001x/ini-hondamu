@@ -19,20 +19,25 @@
   let DATA = {};
   try { DATA = JSON.parse(localStorage.getItem('fotoMotor')) || {}; } catch (e) {}
 
-  // Nama/warna di kuis yang ditulis berbeda di spreadsheet
-  const NAMA = {
-    'SCOOPY FASHION': ['SCOOPY FASHION A'],
-    'SCOOPY PRESTIGE': ['SCOOPY PRESTIGE A'],
-    'SCOOPY STYLISH': ['SCOOPY STYLISH A'],
-    'ADV160 ABS': ['ADV 160 ABS']
+  // Samakan penulisan nama & warna antara kuis dan spreadsheet
+  const WARNA = { BLACK:'HITAM', WHITE:'PUTIH', RED:'MERAH', BLUE:'BIRU', BIR:'BIRU', GREEN:'HIJAU', BROWN:'COKELAT', GREY:'ABU-ABU', CREAM:'KREM', ORANGE:'ORANYE', VIOLET:'UNGU', MINT:'MINT', TOSCA:'MINT' };
+  const rapi = k => {
+    let [n, w] = k.toUpperCase().split('|');
+    w = w.replace(/ABU ABU/g, 'ABU-ABU').split(' ').map(x => WARNA[x] || x).join(' ');
+    return n.replace('ADV 160', 'ADV160') + '|' + w;
   };
-  const SAMA = { BLACK: 'HITAM', HITAM: 'BLACK', RED: 'MERAH', MERAH: 'RED', GREEN: 'HIJAU', HIJAU: 'GREEN', TOSCA: 'MINT' };
 
   function foto(nama, warna) {
-    const n = nama.toUpperCase(), w = warna.toUpperCase();
-    for (const x of [n, ...(NAMA[n] || [])])
-      for (const y of [w, SAMA[w]])
-        if (DATA[x + '|' + y]) return DATA[x + '|' + y];
+    const peta = {};
+    for (const k in DATA) {
+      const r = rapi(k);
+      if (r === 'ADV160 ABS|HIJAU' && peta[r]) continue; // pakai foto hijau yang pertama
+      peta[r] = DATA[k];
+    }
+    for (const n of [nama, nama + ' A']) {
+      const u = peta[rapi(n + '|' + warna)];
+      if (u && (n === nama || nama.startsWith('SCOOPY'))) return u;
+    }
     return '';
   }
 
@@ -126,4 +131,74 @@
       if (!document.getElementById('catalog-modal').classList.contains('hidden')) renderCatalogList();
     })
     .catch(e => console.warn('Data foto gagal dimuat', e));
+})();
+
+/* Warna berbahasa Indonesia, tipe kembar digabung, tanpa opsi lihat motor lain */
+(function () {
+  const KATA = { BLACK:'HITAM', WHITE:'PUTIH', RED:'MERAH', BLUE:'BIRU', BIR:'BIRU', GREEN:'HIJAU', BROWN:'COKELAT', GREY:'ABU-ABU', CREAM:'KREM', ORANGE:'ORANYE', VIOLET:'UNGU' };
+  const indo = t => t.replace(/ABU ABU/g, 'ABU-ABU').replace(/\b(BLACK|WHITE|RED|BLUE|BIR|GREEN|BROWN|GREY|CREAM|ORANGE|VIOLET)\b/g, k => KATA[k]);
+
+  COLOR_TOKENS['KREM'] = { ...COLOR_TOKENS['CREAM'], label: 'KREM' };
+  COLOR_TOKENS['ORANYE'] = { ...COLOR_TOKENS['ORANGE'], label: 'ORANYE' };
+  COLOR_TOKENS['ABU-ABU'] = { ...COLOR_TOKENS['GREY'], label: 'ABU-ABU' };
+  delete COLOR_TOKENS['DOFF']; // doff itu jenis cat, bukan warna kedua
+
+  const PERSONA = { sporty:'Si Gesit Penuh Energi', retro:'Si Estetik yang Santai', executive:'Si Rapi Berkelas', adventure:'Si Penjelajah Tangguh' };
+
+  // Gabungkan tipe yang sama, buang warna kembar
+  const unik = new Map();
+  CATALOG_45.forEach(m => {
+    m.name = m.name.replace('ADV 160', 'ADV160');
+    const lama = unik.get(m.name);
+    const x = lama || m;
+    x.colors = [...new Set([...(lama ? lama.colors : []), ...m.colors].map(indo))];
+    x.tags = [...new Set([...x.tags, ...m.tags])].slice(0, 6);
+    x.tagline = 'Pilihan yang pas dengan gaya berkendaramu.';
+    x.reason = `${x.name} paling cocok dengan jawabanmu soal rute, gaya, dan kebutuhan berkendara.`;
+    const gaya = x.tags.find(t => t.startsWith('style:')).split(':')[1];
+    x.persona = PERSONA[gaya];
+    x.matchPercent = x.matchPercent.replace('Match', 'Cocok');
+    unik.set(x.name, x);
+  });
+  CATALOG_45.splice(0, CATALOG_45.length, ...unik.values());
+
+  // Hilangkan semua jalan ke daftar motor lain
+  openCatalogModal = function () {};
+  document.querySelectorAll('[onclick="openCatalogModal()"]').forEach(b => b.style.display = 'none');
+  document.querySelector('[onclick="resetQuiz()"]').parentElement.style.gridTemplateColumns = '1fr 1fr';
+  ['res-catalog-no', 'res-specs'].forEach(id => document.getElementById(id).style.display = 'none');
+
+  const bersih = t => String(t)
+    .replace(/\s*\(#\d+\/45\)/g, '')
+    .replace(/45 Tipe & Varian Katalog/g, 'Ramalan Motor Honda')
+    .replace(/KATALOG 45 TIPE/g, 'KATALOG HONDA')
+    .replace(/45 tipe\/varian resmi|45 Tipe\/Varian|45 tipe & varian Honda/gi, 'tipe motor Honda')
+    .replace(/45 Varian/g, 'Motor Honda')
+    .replace(/Cakupan katalog penuh/g, 'Satu hasil terbaik')
+    .replace(/Dual-tone & multi-tone/g, 'Kombinasi warna')
+    .replace(/Riding Persona/g, 'Karakter Berkendara')
+    .replace(/RIDING PERSONA/g, 'KARAKTER');
+
+  const jalan = document.createTreeWalker(document.getElementById('app-container'), NodeFilter.SHOW_TEXT);
+  while (jalan.nextNode()) jalan.currentNode.nodeValue = bersih(jalan.currentNode.nodeValue);
+  const status = document.getElementById('loading-status');
+  new MutationObserver(() => {
+    const t = bersih(status.textContent);
+    if (t !== status.textContent) status.textContent = t;
+  }).observe(status, { childList: true });
+  document.querySelector('#screen-loading h3').textContent = 'Mencari motor yang cocok...';
+
+  const render = renderSelectedColorVariant;
+  renderSelectedColorVariant = function () {
+    render();
+    latestResultSummary = bersih(latestResultSummary);
+    document.getElementById('btn-wa').href = `https://wa.me/${DEALER_WA_NUMBER}?text=${encodeURIComponent(latestResultSummary)}`;
+  };
+
+  const unduh = downloadResultJPG;
+  downloadResultJPG = async function () {
+    const asli = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { return asli.call(this, bersih(t), ...a); };
+    try { await unduh(); } finally { CanvasRenderingContext2D.prototype.fillText = asli; }
+  };
 })();
